@@ -175,11 +175,11 @@ These are observed chat outputs, not outputs from the project's mock adapter. Th
 
 | Prompt | Clarity | Consistency | Agrees with the facts | Invented |
 | --- | --- | --- | --- | --- |
-| A | 3 — explicit fields, status, length and JSON shape | 3 — observed answer followed format and factual constraints | yes: unavailable, requested interval and overlap | no |
-| B | 3 — same constraints plus specified tone | 3 — observed answer followed format and factual constraints | yes: unavailable, requested interval and overlap | no |
-| C | 3 — explicit one-sentence reason template | 2 — accurate, but omitted available room and interval context | yes: unavailable and overlap | no |
+| A | 3 | 3 | yes | No unsupported facts; includes room and interval. |
+| B | 3 | 3 | yes | No unsupported facts; includes room and interval. |
+| C | 3 | 2 | yes | No unsupported facts; omits room and interval context. |
 
-Scores are qualitative ratings of the single observed answer's clarity and adherence (1 = weak, 2 = partial, 3 = strong); one sample per prompt cannot establish repeatability across runs.
+Scores are qualitative ratings (1 = weak, 2 = partial, 3 = strong). Consistency rates how well the one observed response follows its instruction; one sample per prompt cannot establish repeatability across runs.
 
 ### 5.4 The one I chose
 

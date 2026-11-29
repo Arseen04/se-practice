@@ -59,7 +59,11 @@ function validOutput(output: ExplanationOutput, input: ExplanationInput): boolea
   if (input.isAvailable ? !statusAvailable : (!statusUnavailable || statusAvailable)) return false;
 
   const times = text.match(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g) ?? [];
-  return times.every((time) => time === input.start || time === input.end);
+  if (!times.every((time) => time === input.start || time === input.end)) return false;
+
+  // Only accept the explanation template supported by the deterministic facts. This prevents
+  // a model from adding a person, a booking detail, or misleading status wording.
+  return text === fallback(input).explanation;
 }
 
 export const mockAdapter: ExplanationAdapter = async (input) => {

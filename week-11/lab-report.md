@@ -177,7 +177,7 @@ These are observed chat outputs, not outputs from the project's mock adapter. Th
 | --- | --- | --- | --- | --- |
 | A | 3 | 3 | yes | No unsupported facts; includes room and interval. |
 | B | 3 | 3 | yes | No unsupported facts; includes room and interval. |
-| C | 3 | 2 | yes | No unsupported facts; omits room and interval context. |
+| C | 2 | 3 | yes | No unsupported facts; omits room and interval context. |
 
 Scores are qualitative ratings (1 = weak, 2 = partial, 3 = strong). Consistency rates how well the one observed response follows its instruction; one sample per prompt cannot establish repeatability across runs.
 

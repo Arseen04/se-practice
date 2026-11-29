@@ -331,7 +331,7 @@ The real output of the **full** suite after both fixes:
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The last recorded checker run before filling this report found missing screenshots, a local `node_modules` folder, and incomplete report sections. I will remove the local dependency folder before submission and rerun the checker after the report and declaration are finalized. The known failures must match that final run.
+The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR. The app was clean of `node_modules`; all feature, suite, run and review checks passed. The remaining findings are the two absent screenshot files and the unmeasured fresh-chat prompt comparison. The reflection is intentionally pending the student's own writing.
 
 | Check | Why it stays |
 | --- | --- |

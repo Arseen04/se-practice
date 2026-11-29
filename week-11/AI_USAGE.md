@@ -25,5 +25,5 @@ AI use was expected for this lab. The student remains responsible for reviewing 
 
 **Anything I accepted from the AI without fully understanding it:** Student review of all TypeScript changes is still pending. Review and edit the report and declaration before submission.
 
-Signed: Arsen Shakirov  
+Signed: Arsen Shakirov
 Date: 29 November 2026

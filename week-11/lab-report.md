@@ -1,7 +1,7 @@
 # Week 11 — Lab report
 
-**Name:** Arsen Shakirov  
-**Group:** not provided  
+**Name:** Arsen Shakirov
+**Group:** not provided
 **Date:** 29 November 2026
 
 ---

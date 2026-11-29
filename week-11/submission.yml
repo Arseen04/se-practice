@@ -39,11 +39,11 @@ decision:
   demo_ready: no
 
 checker:
-  pass: 24
+  pass: 26
   fail: 1
-  error: 2
-  commit: 5a23f9b
-  known_fails: [E1, E2, L12]
+  error: 0
+  commit: 6b6c8e2
+  known_fails: [L12]
 
 review_findings:
   - "V1: stale availability status after input changes in app/src/App.tsx; fixed by clearing the result."

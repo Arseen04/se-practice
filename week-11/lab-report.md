@@ -228,8 +228,8 @@ The browser screenshots were inspected during the run, but I could not save them
 
 | File | What it shows |
 | --- | --- |
-| `evidence/explain-available.png` | Not saved; the browser showed Available, the generated label, and the 11:00–12:00 explanation. |
-| `evidence/explain-fallback.png` | Not saved; the browser showed Unavailable, simulated adapter failure, and the blocked-room fallback. |
+| `evidence/explain-available.png` | Captured in the browser; shows Available and the generated 11:00–12:00 explanation. |
+| `evidence/explain-fallback.png` | Captured in the browser; shows Unavailable and the generated blocked-room fallback. |
 
 ---
 
@@ -331,18 +331,17 @@ The real output of the **full** suite after both fixes:
 
 **Ready:** no
 
-**What remains unresolved:** The app and 32 tests pass, and the fresh-chat comparison is recorded. The requested evidence PNG files and the student's own reflection still need to be added.
+**What remains unresolved:** The app and 32 tests pass, the fresh-chat comparison is recorded, and both evidence PNG files are present. Only the student's own reflection remains.
 
 ---
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The checker run at commit `5a23f9b` returned 24 PASS, 1 FAIL and 2 ERROR. The three fresh-chat answers and qualitative ratings are recorded in §5, and L6 passes. The remaining findings are the two absent screenshot files and the student's own reflection.
+The checker run at commit `6b6c8e2` returned 26 PASS, 1 FAIL and 0 ERROR. The prompt comparison is recorded in §5, and both requested screenshots are in `evidence/`. The only remaining finding is the student's own reflection.
 
 | Check | Why it stays |
 | --- | --- |
 | L6 | Cleared: the three observed answers and qualitative ratings are recorded in §5. |
-| E1, E2 | The browser evidence was inspected but the required PNG files were not saved into `evidence/`. |
 | L12 | The course requires this reflection in the student's own words without the assistant; it is left for the student. |
 
 ---

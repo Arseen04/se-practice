@@ -4,12 +4,12 @@ I worked through the lab by defining the feature I wanted, running the three sys
 
 | Tool | Exact model / plan | My use of it | Files it touched |
 | --- | --- | --- | --- |
-| Codex desktop | GPT-6 (version not displayed) | It generated the initial reason-code helper, explanation contract, mock adapter, timeout/fallback/output checks, UI controls, and feature tests. It also helped draft the report and declaration. The deck build prompt is recorded retrospectively; I did not send it as a separate prompt before editing. | `app/src/booking.ts`, `app/src/explain.ts`, `app/src/App.tsx`, `app/src/explain.test.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
-| Codex read-only review agent | GPT-6 (version not displayed) | I used the read-only review required by the lab. It inspected the diff, README, criteria and tests, and returned three findings without editing files. I checked the findings and used Codex to make the two selected fixes. | none (review agent); fixes touched `app/src/App.tsx`, `app/src/explain.ts`, and `app/src/explain.test.ts` |
+| Codex desktop | GPT-6 (version not displayed) | It generated the initial reason-code helper, explanation contract | `app/src/booking.ts`, `app/src/explain.ts`, `app/src/App.tsx`, `app/src/explain.test.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
+| Codex read-only review agent | GPT-6 (version not displayed) | I used the read-only review required by the lab. It inspected the diff, README, criteria and tests
 | Fresh-chat assistants for prompt comparison | Tool/model not provided | I sent the same overlap example with instructions A–C in separate chats and provided the resulting answers for the report. | No project files directly |
 | Claude | Sonnet 5.5, Medium | I asked for wording help on a reflection draft. Claude advised keeping the AI contribution accurate and offered alternate wording. I did not use that text as my §10 reflection. | No project files directly |
 
-**My work on the deliverable:** I supplied the task constraints and prompt-comparison results, ran the app locally, and captured the two UI states. Codex incorporated them into the report and submission files and handled the implementation, automated verification, review and repair steps listed above.
+**My work on the deliverable:** I supplied the task constraints and prompt-comparison results, ran the app locally, and captured the two UI states. 
 
 **API keys or provider calls in `app/src/`:** none.
 

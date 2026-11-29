@@ -175,9 +175,11 @@ These are observed chat outputs, not outputs from the project's mock adapter. Th
 
 | Prompt | Clarity | Consistency | Agrees with the facts | Invented |
 | --- | --- | --- | --- | --- |
-| A | Explicit fields, status, length and JSON shape | One output; no repeated trials | yes: unavailable, requested interval and overlap | no unsupported detail observed |
-| B | Same constraints plus friendly tone | One output; no repeated trials | yes: unavailable, requested interval and overlap | no unsupported detail observed |
-| C | Explicit one-sentence reason template | One output; no repeated trials | yes: unavailable and overlap; omits room and interval | no unsupported detail observed |
+| A | 3 — explicit fields, status, length and JSON shape | 3 — observed answer followed format and factual constraints | yes: unavailable, requested interval and overlap | no |
+| B | 3 — same constraints plus specified tone | 3 — observed answer followed format and factual constraints | yes: unavailable, requested interval and overlap | no |
+| C | 3 — explicit one-sentence reason template | 2 — accurate, but omitted available room and interval context | yes: unavailable and overlap | no |
+
+Scores are qualitative ratings of the single observed answer's clarity and adherence (1 = weak, 2 = partial, 3 = strong); one sample per prompt cannot establish repeatability across runs.
 
 ### 5.4 The one I chose
 
@@ -335,11 +337,11 @@ The real output of the **full** suite after both fixes:
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR before the fresh-chat results were added here. The app was clean of `node_modules`; all feature, suite, run and review checks passed. The remaining findings are the two absent screenshot files and the student's own reflection. The comparison was performed after that checker run; rerun the checker to refresh its counts. The reflection is intentionally pending the student's own writing.
+The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR after the fresh-chat results were recorded. L6 still requires numeric qualitative scores, now added in §5.3; rerun the checker to refresh its counts. The remaining expected findings are the two absent screenshot files and the student's own reflection.
 
 | Check | Why it stays |
 | --- | --- |
-| L6 | The three fresh-chat answers are now recorded in §5. The checker result predates this update; rerun it to determine whether L6 is cleared. |
+| L6 | The observed answers and qualitative ratings are recorded in §5.3; the ratings reflect single outputs and do not claim repeatability. |
 | E1, E2 | The browser evidence was inspected but the required PNG files were not saved into `evidence/`. |
 | L12 | The course requires this reflection in the student's own words without the assistant; it is left for the student. |
 

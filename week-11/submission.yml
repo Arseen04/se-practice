@@ -1,0 +1,58 @@
+schema: 1
+week: "11"
+
+student:
+  name: Arsen Shakirov
+  student_id: 24B031126
+  github: Arseen04
+
+assistant:
+  tool: Codex desktop
+  model: GPT-6 (version not displayed)
+  environment: other
+
+reviewer:
+  tool: Codex read-only review agent
+  model: GPT-6 (version not displayed)
+  same_model_as_builder: yes
+
+project:
+  starting_point: week-08
+  baseline_commit: e2e6b92
+  language: ts
+  vitest: 3.2.7
+
+feature:
+  adapter: mock
+  timeout_ms: 1200
+  prompt_chosen: A
+
+counts:
+  tests_baseline: 19
+  tests_final: 32
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 3
+
+decision:
+  fixed: [V1, V3]
+  demo_ready: no
+
+checker:
+  pass: 26
+  fail: 1
+  error: 0
+  commit: 3e6baaa
+  known_fails: [L12]
+
+review_findings:
+  - "V1: stale availability status after input changes in app/src/App.tsx; fixed by clearing the result."
+  - "V2: not unavailable passes the old status validator in app/src/explain.ts; regression test now falls back."
+  - "V3: invented person or booking details passed validation in app/src/explain.ts; fact-safe template now falls back."
+
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

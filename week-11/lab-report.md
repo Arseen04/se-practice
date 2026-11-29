@@ -337,7 +337,7 @@ The real output of the **full** suite after both fixes:
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The checker run at commit `6b6c8e2` returned 26 PASS, 1 FAIL and 0 ERROR. The prompt comparison is recorded in §5, and both requested screenshots are in `evidence/`. The only remaining finding is the student's own reflection.
+The checker run at commit `3e6baaa` returned 26 PASS, 1 FAIL and 0 ERROR. The prompt comparison is recorded in §5, and both requested screenshots are in `evidence/`. The only remaining finding is the student's own reflection.
 
 | Check | Why it stays |
 | --- | --- |

@@ -25,7 +25,7 @@ project:
 feature:
   adapter: mock
   timeout_ms: 1200
-  prompt_chosen: B
+  prompt_chosen: A
 
 counts:
   tests_baseline: 19

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
+import { explainAvailability, mockAdapter, type ExplanationAdapter } from './explain';
 
 // Starter for students with no Week 06 project. The availability decision lives INSIDE this
 // component on purpose: Task 1 of Practice #07 is to extract it into src/booking.ts as
@@ -28,11 +29,14 @@ export default function App() {
   const [endOfDay, setEndOfDay] = useState(false);
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
+  const [explanation, setExplanation] = useState('');
+  const [explainError, setExplainError] = useState(false);
 
   const room = ROOMS.find(r => r.id === roomId)!;
 
   function check() {
     setResult(null);
+    setExplanation('');
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
       return;
@@ -48,6 +52,29 @@ export default function App() {
 
     const ok = canBook({ start: s, end: e, now: n, blocked, bookings: room.bookings });
     setResult(ok);
+  }
+
+  async function explain() {
+    if (result === null) return;
+    const startMinutes = toMinutes(start);
+    const endMinutes = endOfDay ? 1440 : toMinutes(end);
+    const input = {
+      roomLabel: room.name,
+      start,
+      end: endOfDay ? '24:00' : end,
+      isAvailable: result,
+      reasonCode: availabilityReason({
+        start: startMinutes,
+        end: endMinutes,
+        now: toMinutes(now),
+        blocked: blocked || room.blocked,
+        bookings: room.bookings,
+      }),
+    };
+    const adapter: ExplanationAdapter = explainError
+      ? async () => { throw new Error('Simulated adapter failure'); }
+      : mockAdapter;
+    setExplanation((await explainAvailability(input, adapter)).explanation);
   }
 
   return (
@@ -68,7 +95,12 @@ export default function App() {
       <button onClick={check}>Check availability</button>
       {error && <p className="error">{error}</p>}
       {result !== null && (
-        <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
+        <>
+          <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
+          <button onClick={explain}>Explain availability</button>
+          <label className="inline"><input type="checkbox" checked={explainError} onChange={e => setExplainError(e.target.checked)} /> Simulate API failure</label>
+          {explanation && <div className="explanation" role="status"><strong>Generated explanation (mock), not a booking decision</strong><p>{explanation}</p></div>}
+        </>
       )}
       <h2>Existing bookings</h2>
       <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>

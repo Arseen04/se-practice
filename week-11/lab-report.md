@@ -331,17 +331,17 @@ The real output of the **full** suite after both fixes:
 
 **Ready:** no
 
-**What remains unresolved:** The app and 32 tests pass, but the requested evidence PNG files and fresh-chat comparison were not produced, and the student ID and personal reflection still need the student's input.
+**What remains unresolved:** The app and 32 tests pass, and the fresh-chat comparison is recorded. The requested evidence PNG files and the student's own reflection still need to be added.
 
 ---
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR after the fresh-chat results were recorded. L6 still requires numeric qualitative scores, now added in §5.3; rerun the checker to refresh its counts. The remaining expected findings are the two absent screenshot files and the student's own reflection.
+The checker run at commit `5a23f9b` returned 24 PASS, 1 FAIL and 2 ERROR. The three fresh-chat answers and qualitative ratings are recorded in §5, and L6 passes. The remaining findings are the two absent screenshot files and the student's own reflection.
 
 | Check | Why it stays |
 | --- | --- |
-| L6 | The observed answers and qualitative ratings are recorded in §5.3; the ratings reflect single outputs and do not claim repeatability. |
+| L6 | Cleared: the three observed answers and qualitative ratings are recorded in §5. |
 | E1, E2 | The browser evidence was inspected but the required PNG files were not saved into `evidence/`. |
 | L12 | The course requires this reflection in the student's own words without the assistant; it is left for the student. |
 

@@ -139,47 +139,51 @@ I added a deterministic availabilityReason function while preserving the origina
 
 ### 5.1 Three instructions
 
-These are three candidate instructions. I did not run them in three fresh chats, so this section does not claim comparative model results.
+I ran each instruction in a separate fresh chat with the same checker result. The three instructions were:
 
 ```text
-A: Explain only the supplied room, requested times, status, and reason. Never invent a booking or change the status. Use at most two short sentences.
+A: Use only roomLabel, start, end, isAvailable, and reasonCode. Explain the given decision in no more than two short sentences. Do not invent bookings, people, or times. Never change the status. Return only a JSON object in this exact shape: {"explanation":"..."}.
 ```
 
 ```text
-B: Use only roomLabel, start, end, isAvailable, and reasonCode. Explain the given decision in no more than two short sentences. Do not invent bookings, people, or times. Never change the status. Return only {"explanation":"..."}.
+B: You are a friendly campus assistant. Use only roomLabel, start, end, isAvailable, and reasonCode. Explain the given decision in a warm, plain-language way in no more than two short sentences. Do not invent bookings, people, or times. Never change the status. Return only a JSON object in this exact shape: {"explanation":"..."}.
 ```
 
 ```text
-C: Use only the supplied facts and do not change the availability status. Example: for isAvailable=false and reasonCode=overlap, say the request is unavailable because it overlaps an existing booking; do not add the booking's owner or other times.
+C: Use only roomLabel, start, end, isAvailable, and reasonCode. Return exactly one short sentence based on reasonCode. For reasonCode 'overlap', say the room is unavailable because the requested time overlaps an existing booking. Do not add other facts, people, bookings, or times. Never change status. Return only a JSON object in this exact shape: {"explanation":"..."}.
 ```
 
-### 5.2 The three inputs and the answers
+### 5.2 The input and the answers
 
-The same inputs that would be supplied to each fresh chat:
+I supplied this identical input in all three fresh chats:
 
 ```text
-{"roomLabel":"Room B-204","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
-{"roomLabel":"Room A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
-{"roomLabel":"Room A-101","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
+{"roomLabel":"Cedar 2","start":"14:00","end":"15:00","isAvailable":false,"reasonCode":"overlap"}
 
-Answers: not run in fresh model chats. The project uses a mock adapter; no real model output is represented as observed evidence.
+The student supplied the following exact answers from the three chats (the displayed time was 21:49; the model name was not included):
 
-I did not measure model answers for any candidate. These inputs are recorded so the comparison can be repeated consistently. Any prompt clarity scores would describe the instructions on paper, not observed answer consistency or factual agreement, so the result rows remain explicitly unmeasured.
+**A:** `{"explanation":"Cedar 2 is unavailable from 14:00 to 15:00 because of an overlapping booking."}`
+
+**B:** `{"explanation":"Cedar 2 isn’t available from 14:00 to 15:00 because that time overlaps with another booking."}`
+
+**C:** `{"explanation":"The room is unavailable because the requested time overlaps an existing booking."}`
+
+These are observed chat outputs, not outputs from the project's mock adapter. The app's validator accepts only its deterministic fallback template, so A, B and C would be replaced by that fallback if returned by a production adapter.
 ```
 
 ### 5.3 The comparison
 
 | Prompt | Clarity | Consistency | Agrees with the facts | Invented |
 | --- | --- | --- | --- | --- |
-| A | not run | not run | not run | not assessed |
-| B | not run | not run | not run | not assessed |
-| C | not run | not run | not run | not assessed |
+| A | Explicit fields, status, length and JSON shape | One output; no repeated trials | yes: unavailable, requested interval and overlap | no unsupported detail observed |
+| B | Same constraints plus friendly tone | One output; no repeated trials | yes: unavailable, requested interval and overlap | no unsupported detail observed |
+| C | Explicit one-sentence reason template | One output; no repeated trials | yes: unavailable and overlap; omits room and interval | no unsupported detail observed |
 
 ### 5.4 The one I chose
 
-**Chosen:** B
+**Chosen:** A (as the implementation instruction)
 
-I chose B because it names all five inputs and states the response format, length, factual limits and status rule. This is a design choice based on the text of the candidates, not on an empirical fresh-chat comparison. It is recorded in `SYSTEM_INSTRUCTION` in `app/src/explain.ts`.
+I chose A because its strict instruction is the one used in `SYSTEM_INSTRUCTION` in `app/src/explain.ts`; its observed answer was concise and included the room and requested interval while preserving the unavailable decision. B was warmer with the same facts. C was shortest but omitted the room and interval. This is a qualitative comparison, not a statistical consistency test: there was one answer per instruction.
 
 ---
 
@@ -331,11 +335,11 @@ The real output of the **full** suite after both fixes:
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR. The app was clean of `node_modules`; all feature, suite, run and review checks passed. The remaining findings are the two absent screenshot files and the unmeasured fresh-chat prompt comparison. The reflection is intentionally pending the student's own writing.
+The latest checker run returned 23 PASS, 2 FAIL and 2 ERROR before the fresh-chat results were added here. The app was clean of `node_modules`; all feature, suite, run and review checks passed. The remaining findings are the two absent screenshot files and the student's own reflection. The comparison was performed after that checker run; rerun the checker to refresh its counts. The reflection is intentionally pending the student's own writing.
 
 | Check | Why it stays |
 | --- | --- |
-| L6 | The three candidate instructions were not compared in three fresh model chats; no model answers or scores are claimed. |
+| L6 | The three fresh-chat answers are now recorded in §5. The checker result predates this update; rerun it to determine whether L6 is cleared. |
 | E1, E2 | The browser evidence was inspected but the required PNG files were not saved into `evidence/`. |
 | L12 | The course requires this reflection in the student's own words without the assistant; it is left for the student. |
 

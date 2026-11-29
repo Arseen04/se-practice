@@ -64,3 +64,20 @@ test('F2: contradictory or invented-time output falls back', async () => {
   const contradictory = async () => ({ explanation: 'Room A-101 is available at 14:00.' });
   expect((await explainAvailability(overlap, contradictory)).explanation).toMatch(/unavailable/i);
 });
+
+test('V2 F2: negating unavailable must not be accepted for an unavailable decision', async () => {
+  const doubleNegative = async () => ({ explanation: 'Room A-101 is not unavailable.' });
+  const result = await explainAvailability(overlap, doubleNegative);
+  expect(result.explanation).not.toContain('not unavailable');
+});
+
+test('V1 F2: a stale availability status and a new reason are rejected', async () => {
+  await expect(explainAvailability({ ...available, isAvailable: true, reasonCode: 'room_blocked' }))
+    .rejects.toThrow(/invalid/i);
+});
+
+test('V3 F2: an explanation must not invent a person or a booking detail', async () => {
+  const invented = async () => ({ explanation: 'Room A-101 is unavailable because Alice booked it.' });
+  const result = await explainAvailability(overlap, invented);
+  expect(result.explanation).not.toContain('Alice');
+});

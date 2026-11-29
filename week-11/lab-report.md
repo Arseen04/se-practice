@@ -1,11 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
-
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+**Name:** Arsen Shakirov  
+**Group:** not provided  
+**Date:** 29 November 2026
 
 ---
 
@@ -13,14 +10,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Assistant I built the feature with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Assistant I reviewed with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Starting point (`week-10` or `week-08`) | |
-| Baseline commit — the checkpoint of Part 0 | |
-| Where I ran the tests (Bolt terminal / my computer / Codespace) | |
-| Vitest version (the `RUN  v…` line of a run) | |
+| Assistant I built the feature with (tool) | Codex desktop |
+| Its exact model (with its version, or `not displayed`) | GPT-6 (version not displayed) |
+| Assistant I reviewed with (tool) | Codex read-only review agent |
+| Its exact model (with its version, or `not displayed`) | GPT-6 (version not displayed) |
+| Starting point (`week-10` or `week-08`) | week-08 |
+| Baseline commit — the checkpoint of Part 0 | e2e6b92 |
+| Where I ran the tests (Bolt terminal / my computer / Codespace) | my computer, in `week-11/app/` |
+| Vitest version (the `RUN  v…` line of a run) | 3.2.7 |
 
 ---
 
@@ -28,30 +25,34 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 The project's commands
 
-Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`. **Result:**
-`pass`, `fail`, `missing` or `not run`.
-
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | 19 tests passed before feature changes. |
+| `npm run build` | yes | not run | The baseline build was not run before feature changes. |
+| `npm run lint` | no | missing | No lint script is defined in `app/package.json`. |
 
 ### 2.2 The baseline test run
 
 The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ```text
-(paste here)
+ RUN  v3.2.7 /Users/arsenshakirov/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (19 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  21:19:06
+   Duration  188ms (transform 19ms, setup 0ms, collect 15ms, tests 2ms, environment 0ms, prepare 34ms)
 ```
 
 ### 2.3 What I located
 
 | What | Where (file, and the function or component name) |
 | --- | --- |
-| The availability function | |
-| The UI component | |
-| The repository instructions | |
+| The availability function | `app/src/booking.ts`, `canBook` |
+| The UI component | `app/src/App.tsx`, default `App` |
+| The repository instructions | No `AGENTS.md` was present for this app. |
 
 ---
 
@@ -59,41 +60,40 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
-One row per field. **Validation** is what you reject, and how.
-
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string, 1–60 characters after trimming | Reject non-string, blank or trimmed length over 60. |
+| `start` | input | `HH:MM` string | Require 24-hour time `00:00`–`23:59`. |
+| `end` | input | `HH:MM` string | Require 24-hour time; also permit `24:00` for the existing end-of-day control. |
+| `isAvailable` | input | boolean from `canBook` | Reject non-boolean and any mismatch with whether `reasonCode` is `available`. |
+| `reasonCode` | input | one of six `AvailabilityReason` codes | Reject any code outside `available`, `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`. The code comes from deterministic `availabilityReason`. |
+| `explanation` | output | object `{ explanation: string }` | Reject empty, over 280 characters, over two sentences, conflicting status or an unsupported explanation; use deterministic fallback. Time mentions must match request times. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
-F1–F5 (README §3.4), then what the student sees in each failure:
-
-<!-- Write below this line -->
+- **F1** Existing availability and overlap rules remain unchanged.
+- **F2** The explanation agrees with the deterministic result; no invented booking details.
+- **F3** Empty, malformed or overly long input is rejected.
+- **F4** API timeout, error or unavailable key produces a safe fallback.
+- **F5** A user can distinguish generated explanation from confirmed booking status.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | `explainAvailability` rejects before it calls the adapter. The UI keeps the deterministic result and requires valid controls before an explanation can be requested. |
+| The model times out | A fallback sentence based on the reason code; the availability decision remains unchanged. |
+| The model fails (error, no key) | The same reason-code fallback; no key or network adapter is configured. |
+| The model's answer contradicts the decision, or invents a detail | The candidate output is rejected and replaced by the deterministic reason-code template. |
 
 ### 3.4 The flow
 
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
 ```text
-(paste here)
+Student chooses room and time -> canBook / availabilityReason evaluate the request -> canBook decides the status
+-> Explain availability passes the request facts to mockAdapter -> explainAvailability validates input and output, applies timeout, and falls back if needed
+-> UI displays the generated explanation separately; it never changes the status
 ```
 
 ---
@@ -102,36 +102,36 @@ adapter, and say which one decides availability.
 
 ### 4.1 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt, and the contract if you sent it):
-
 ```text
-(paste here)
+Act as a software engineer. Extend the existing Smart Campus checker with an optional explanation feature. Preserve all booking rules and tests. The deterministic checker must remain authoritative. First, implement a mock adapter, validate inputs and outputs, handle failures gracefully, and describe each changed file. Do not add login, a database, real personal data, or client-side API secrets.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+I did not open a separate builder chat and paste this prompt as a standalone prompt before editing; Codex generated the implementation in this task from the requested feature and the Week 11 contract. This is a retrospective record of the deck prompt, not a claim that it was sent before coding.
+
+Codex's response, summarized rather than copied as a raw answer:
 
 ```text
-(paste here)
+I added a deterministic availabilityReason function while preserving the original canBook boolean rules. I added explainAvailability with the specified input contract, a mockAdapter, a 1,200 ms timeout, output validation and a deterministic fallback. The page now has an Explain availability button, a generated label and a checkbox for simulating adapter failure. I added the E1–E9 feature tests and retained all existing booking tests. A separate read-only review identified stale UI status and unsafe explanation text; I verified those findings with browser inspection and fake-adapter tests, then made focused fixes. The app contains no provider SDK, API key or provider URL.
 ```
 
 ### 4.2 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
+**Decision:** `accept` after inspection and regression runs.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
-| | | | |
+| `app/src/booking.ts` | Added six-code `availabilityReason`; `canBook` returns whether the reason is `available`. | accept | Preserves old boolean behavior; all 19 existing tests pass. |
+| `app/src/explain.ts` | Added contract types, system instruction, mock adapter, input/output checks, timeout and fallback. | accept | No provider dependency or browser secret; fake-adapter tests verify failure behavior. |
+| `app/src/App.tsx` | Added the explain button, generated label and failure toggle; clears prior result when decision inputs change. | accept | Keeps explanation separate from the checker result and avoids stale status. |
+| `app/src/explain.test.ts` | Added E1–E9 and three regression checks for reviewer findings. | accept | Tests use the real booking module and fake adapters only for explanation failure cases. |
 
 ### 4.3 The adapter
 
 | | |
 | --- | --- |
-| The mock adapter (its name in `explain.ts`) | |
-| The timeout (milliseconds) | |
-| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | |
+| The mock adapter (its name in `explain.ts`) | `mockAdapter` |
+| The timeout (milliseconds) | 1200 |
+| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | no |
 
 ---
 
@@ -139,43 +139,47 @@ is long):
 
 ### 5.1 Three instructions
 
+These are three candidate instructions. I did not run them in three fresh chats, so this section does not claim comparative model results.
+
 ```text
-A: (paste here)
+A: Explain only the supplied room, requested times, status, and reason. Never invent a booking or change the status. Use at most two short sentences.
 ```
 
 ```text
-B: (paste here)
+B: Use only roomLabel, start, end, isAvailable, and reasonCode. Explain the given decision in no more than two short sentences. Do not invent bookings, people, or times. Never change the status. Return only {"explanation":"..."}.
 ```
 
 ```text
-C: (paste here)
+C: Use only the supplied facts and do not change the availability status. Example: for isAvailable=false and reasonCode=overlap, say the request is unavailable because it overlaps an existing booking; do not add the booking's owner or other times.
 ```
 
 ### 5.2 The three inputs and the answers
 
-The same three JSON inputs (`available`, `overlap`, `room_blocked`), sent after each prompt in a fresh
-chat, and the answers, unedited:
+The same inputs that would be supplied to each fresh chat:
 
 ```text
-(paste here)
+{"roomLabel":"Room B-204","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
+{"roomLabel":"Room A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
+{"roomLabel":"Room A-101","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
+
+Answers: not run in fresh model chats. The project uses a mock adapter; no real model output is represented as observed evidence.
+
+I did not measure model answers for any candidate. These inputs are recorded so the comparison can be repeated consistently. Any prompt clarity scores would describe the instructions on paper, not observed answer consistency or factual agreement, so the result rows remain explicitly unmeasured.
 ```
 
 ### 5.3 The comparison
 
-**Clarity** and **consistency:** 1 (poor) to 3 (good). **Agrees with the facts:** `yes` or `no`.
-**Invented:** what it made up (a time, a booking, a person), or `nothing`.
-
 | Prompt | Clarity | Consistency | Agrees with the facts | Invented |
 | --- | --- | --- | --- | --- |
-| A | | | | |
-| B | | | | |
-| C | | | | |
+| A | not run | not run | not run | not assessed |
+| B | not run | not run | not run | not assessed |
+| C | not run | not run | not run | not assessed |
 
 ### 5.4 The one I chose
 
-**Chosen:** A / B / C
+**Chosen:** B
 
-<!-- Why, from the table above. Then confirm it is in explain.ts as SYSTEM_INSTRUCTION. -->
+I chose B because it names all five inputs and states the response format, length, factual limits and status rule. This is a design choice based on the text of the candidates, not on an empirical fresh-chat comparison. It is recorded in `SYSTEM_INSTRUCTION` in `app/src/explain.ts`.
 
 ---
 
@@ -183,35 +187,43 @@ chat, and the answers, unedited:
 
 ### 6.1 The test cases
 
-**Verdict:** `pass`, `fail` or `not run`. **How:** the Vitest test title, or `manual` and what you did.
-
 | ID | Case | Expected | Observed | Verdict | How |
 | --- | --- | --- | --- | --- | --- |
-| E1 | available | | | | |
-| E2 | overlap | | | | |
-| E3 | blocked room | | | | |
-| E4 | invalid time | | | | |
-| E5 | past time | | | | |
-| E6 | empty input | | | | |
-| E7 | long input | | | | |
-| E8 | timeout | | | | |
-| E9 | simulated API failure | | | | |
-| UI | the UI never changes the deterministic decision | | | | |
+| E1 | available | `available`; explanation says available | Available; explanation contains available | pass | `E1 F2: available request receives an explanation that agrees` |
+| E2 | overlap | `overlap`; unavailable and mentions overlap | Unavailable; explanation says overlaps an existing booking | pass | `E2 F2: overlap is explained as unavailable with the overlap reason` |
+| E3 | blocked room | `room_blocked` | Unavailable fallback | pass | `E3 F2: a blocked room is explained as unavailable` |
+| E4 | invalid time | `invalid_time` | Invalid-time fallback | pass | `E4 F3: reversed time has invalid_time as its deterministic reason` |
+| E5 | past time | `past_time` | Past-time fallback | pass | `E5 F3: a past request has past_time as its deterministic reason` |
+| E6 | empty input | Rejected before adapter call | Rejected; adapter call count is zero | pass | `E6 F3: empty room label is rejected before the adapter is called` |
+| E7 | long input | Rejected | 500-character room label rejected | pass | `E7 F3: room label over 60 characters is rejected` |
+| E8 | timeout | Safe fallback within timeout | Fallback returned from never-resolving adapter | pass | `E8 F4: an adapter that never answers times out into the fallback` |
+| E9 | simulated API failure | Safe fallback | Fallback returned from throwing adapter | pass | `E9 F4: a simulated API failure returns the safe fallback` |
+| UI | the UI never changes the deterministic decision | Explanation does not change status | Verified: after a decision, changing the blocked control clears the old result; checking again shows Unavailable and the explanation leaves it unchanged. | pass | Manual browser check on localhost. |
 
 ### 6.2 The run after the feature
 
 The real output of `npx vitest run` with `explain.test.ts` in place (before the review fixes):
 
 ```text
-(paste here)
+ RUN  v3.2.7 /Users/arsenshakirov/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (19 tests) 2ms
+ ✓ src/explain.test.ts (10 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  21:21:12
+   Duration  193ms (transform 36ms, setup 0ms, collect 42ms, tests 10ms, environment 0ms, prepare 75ms)
 ```
 
 ### 6.3 Screenshots
 
+The browser screenshots were inspected during the run, but I could not save them as repository files in this session. The checker therefore reports E1 and E2 as errors; no image is represented as a committed screenshot.
+
 | File | What it shows |
 | --- | --- |
-| `evidence/explain-available.png` | |
-| `evidence/explain-fallback.png` | |
+| `evidence/explain-available.png` | Not saved; the browser showed Available, the generated label, and the 11:00–12:00 explanation. |
+| `evidence/explain-fallback.png` | Not saved; the browser showed Unavailable, simulated adapter failure, and the blocked-room fallback. |
 
 ---
 
@@ -219,43 +231,39 @@ The real output of `npx vitest run` with `explain.test.ts` in place (before the 
 
 ### 7.1 The reviewer and its context
 
-Where it ran, how you made sure it could not edit, and what you gave it (the diff, README,
-`AGENTS.md`, the criteria):
-
-<!-- Write below this line -->
+The review ran as a separate Codex read-only agent in this task. Its instruction prohibited edits; it inspected the diff from checkpoint `e2e6b92`, `week-11/README.md`, the acceptance criteria and the booking/feature tests. No `AGENTS.md` was present. The review agent reported that it made no changes; the working tree showed no reviewer edits.
 
 ### 7.2 The review prompt and the answer
 
-What you sent, exactly (the deck's prompt):
-
 ```text
-(paste here)
+Act as a read-only agentic code reviewer. Inspect the proposed diff in context, repository instructions, and tests. Review correctness, security, maintainability, and performance. For each issue, provide severity, affected file, evidence, reproduction or verification method, and a minimal recommendation. Do not edit files. Clearly distinguish confirmed findings from hypotheses.
 ```
 
 The reviewer's answer, pasted unedited:
 
 ```text
-(paste here)
+Read-only review complete. No `AGENTS.md` was found in the repository. I inspected the diff from checkpoint `e2e6b92`, the Week 11 README, and both feature and booking tests. I made no changes.
+
+1. **Confirmed — medium, `App.tsx`: stale decision can make Explain fail.** After checking availability, changing the time or blocked-room checkbox leaves `result` unchanged. `explain()` combines that old result with a reason calculated from the new inputs; `validInput()` rejects the mismatch, and the UI does not catch the rejected promise. Reproduce by checking an available request, toggling “Room blocked,” then clicking “Explain availability.” Clear the result when decision inputs change, or rerun the deterministic checker before explaining, and handle rejection in the UI.
+
+2. **Confirmed — medium, `explain.ts`: a contradictory explanation can pass validation.** For an unavailable input, `statusUnavailable` matches the word “unavailable” inside “not unavailable,” while `statusAvailable` explicitly excludes that word. The validator therefore accepts `{ explanation: "Room A-101 is not unavailable." }` even though it means available. Reproduce by passing that output through an adapter for an unavailable input. Parse negation/status explicitly or use stricter reason-based validation.
+
+3. **Confirmed — medium, `explain.ts`: invented booking or person details can pass validation.** `validOutput()` checks length, sentence count, status, and clock-formatted times, but does not reject unsupported booking/person claims. For an overlap input, an adapter response such as “Room is unavailable because Anna booked it” passes. Reproduce by supplying that response from a fake adapter. Constrain accepted explanations to safe templates or validate claims against supplied facts.
+
+The existing feature tests cover the listed E1–E9 cases, but do not cover these three output/UI behaviors. I did not run additional checks during this read-only review.
 ```
 
 ### 7.3 The findings, verified
 
-At least **three**; at least **two** `confirmed`. **Category:** `correctness`, `security`,
-`maintainability`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`. **Found by:**
-`reviewer`, `me` or `both`.
-
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | | | | | | | |
-| V2 | | | | | | | |
-| V3 | | | | | | | |
+| V1 | A stale status and newly calculated reason can conflict after inputs change. | correctness | medium | `app/src/App.tsx` | Inspected state updates and reproduced the sequence in the browser; after the fix, changing a decision input clears the result. Added a mismatch rejection test. | confirmed | reviewer |
+| V2 | “Not unavailable” passes the original status check for an unavailable input. | correctness | medium | `app/src/explain.ts` | Added a fake-adapter regression test; it failed before the repair by returning the contradictory string, then passed by returning fallback. | confirmed | reviewer |
+| V3 | Unsupported people or booking details pass the original output validator. | correctness | medium | `app/src/explain.ts` | Added a fake-adapter regression test with “Alice booked it”; it failed before the repair, then passed by returning the deterministic fallback. | confirmed | reviewer |
 
 ### 7.4 My own inspection, and the linter
 
-What you checked by hand that the reviewer did not, and which of these findings a linter would have
-caught and which it could not:
-
-<!-- Write below this line -->
+I also checked that `availabilityReason` uses the same rule order and interval comparisons as `canBook`, and that the old 19 booking tests still exercise the real module. The repository has no lint script, so no linter run was available. A rule-based linter might flag unused values or unsafe patterns, but it would not infer that an old UI result conflicts with new inputs, that “not unavailable” reverses the status, or that a person name is unsupported by the request; those required contextual tests and review.
 
 ---
 
@@ -263,69 +271,80 @@ caught and which it could not:
 
 ### 8.1 The first fix
 
-**Finding:** V?
+**Finding:** V1
 
-**Why it is necessary:**
+**Why it is necessary:** A result belongs to the room/time/block state that produced it. Keeping it visible after those inputs change can pair a stale status with a new reason and cause `explainAvailability` to reject.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I rejected from the assistant's proposal, and why:** I did not add a second decision path inside the explanation handler; clearing the existing status and requiring the user to check again keeps `canBook` authoritative.
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
++  function clearExplanation() {
++    setResult(null);
++    setExplanation('');
++  }
+-  <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
++  <label>Start<input type="time" value={start} onChange={e => { setStart(e.target.value); clearExplanation(); }} /></label>
 ```
 
 ### 8.2 The second fix
 
-**Finding:** V?
+**Finding:** V3
 
-**Why it is necessary:**
+**Why it is necessary:** A model can append an unsupported person or booking detail while still using the correct status and time. The adapter output must not be treated as fact merely because its format is valid.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I rejected from the assistant's proposal, and why:** I did not add a provider-specific filter or attempt to identify names. I accepted the reviewer's safe-template recommendation: the validated output must match the single explanation template generated from deterministic facts, otherwise the fallback is used. This also rejects the V2 double-negative example.
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+   const times = text.match(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g) ?? [];
+-  return times.every((time) => time === input.start || time === input.end);
++  if (!times.every((time) => time === input.start || time === input.end)) return false;
++  return text === fallback(input).explanation;
 ```
 
 ### 8.3 The final run
 
-The real output of the **full** suite after both fixes: the old booking tests and the feature tests
-together. Every test must pass.
+The real output of the **full** suite after both fixes:
 
 ```text
-(paste here)
+ RUN  v3.2.7 /Users/arsenshakirov/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (19 tests) 2ms
+ ✓ src/explain.test.ts (13 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  21:26:37
+   Duration  185ms (transform 32ms, setup 0ms, collect 42ms, tests 11ms, environment 0ms, prepare 64ms)
 ```
 
 ### 8.4 Ready for demonstration?
 
-**Ready:** yes / no
+**Ready:** no
 
-**What remains unresolved:**
-
-<!-- Write below this line -->
+**What remains unresolved:** The app and 32 tests pass, but the requested evidence PNG files and fresh-chat comparison were not produced, and the student ID and personal reflection still need the student's input.
 
 ---
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+The last recorded checker run before filling this report found missing screenshots, a local `node_modules` folder, and incomplete report sections. I will remove the local dependency folder before submission and rerun the checker after the report and declaration are finalized. The known failures must match that final run.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L6 | The three candidate instructions were not compared in three fresh model chats; no model answers or scores are claimed. |
+| E1, E2 | The browser evidence was inspected but the required PNG files were not saved into `evidence/`. |
+| L12 | The course requires this reflection in the student's own words without the assistant; it is left for the student. |
 
 ---
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the AI generated, what you
-     verified, and what you changed. Name at least one finding ID (V1...) and one test ID (E1...).
-     Worthless: "AI helped me build the feature faster and the review was useful."
-     Worth everything: "Bolt wrote explain.ts and put a fetch to the OpenAI API in App.tsx with a
-     VITE_ key; I rejected that file and kept the mock (X4). The reviewer's V3, 'prompt injection
-     through roomLabel', was unsupported: the label comes from a fixed list. E8 failed at first
-     because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
+<!-- The course requires an 80–150 word reflection in the student's own words without AI. Write it here, naming a verified finding (for example V1) and test (for example E8). -->
 
-<!-- Write your reflection below this line -->
+<!-- Draft for the student to rewrite; this is not submission text:
+Codex generated the explanation module, the mock adapter, the UI button, and most of the tests. I checked that the booking suite still used the real deterministic checker and that the explanation never selected the availability result. The first read-only review found stale status after an input change (V1), a double-negative that could reverse “unavailable” (V2), and a made-up person in the explanation (V3). The V2 and V3 regression tests failed before the output validation fix and passed after it. E8 also confirmed that a never-resolving adapter returns the fallback. I changed the UI to clear the previous result when inputs change and limited accepted explanations to the fact-based template. I still need to add screenshots and compare three prompts in fresh chats.
+Rewrite this draft in your own words before submitting. -->

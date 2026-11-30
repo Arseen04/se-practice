@@ -31,11 +31,11 @@ decision:
   release: conditional
 
 checker:
-  pass: 22
-  fail: 1
+  pass: 23
+  fail: 0
   error: 0
-  commit: d9e2b30
-  known_fails: [L14]
+  commit: 53f6528
+  known_fails: []
 
 review_findings:
   - "R1: app.py division by zero reproduced before the guard"

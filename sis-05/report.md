@@ -341,9 +341,11 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 
 ## 10. AI reflection
 
-<!-- Student must write this section personally in 200–300 words. The assignment says this reflection must be in your own words, without the assistant. -->
+The exact model was not displayed, but I used the Codex desktop chat. It contained the project files and the context of the assignments. I asked for read only analysis during risk review and reviewed source and command results. The most helpful suggestion was to not report zero participants and definitely report an error on the command line. One weaker suggestion was that the shared module complicated extension of the project. The calculation was not already separated from the command-line code, there was only one allocation policy, and Strategy would have added structure without addressing an existing issue.
 
-[Draft pending your selection and rewrite in your own words. The assignment requires the final reflection to be yours.]
+First I have read the baseline test and CLI example, and added the tests for zero participants and negatives totals, before changing the code. The first test revealed that it had a division-by-zero error; the second test failed due to the app receiving a negative total. After each fix, its targeted test passed. The last 3 test suite passed and the example still printed 16.00. One other thing I noticed in the readiness check was that a linter and CI were not installed, so I decided to go for a conditional release.
+
+Safe commands and forbidden actions were easily located inside of AGENTS.md. Also requires diff review and rerun testing. Need to check the AI-generated evaluations prior to submission. I then would define the rounding of cost for currency, add a static check and CI and then keep the agent instructions up to date as the project evolves.
 
 ## 11. AI evidence appendix
 
@@ -366,9 +368,9 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 | Tool and date | Codex desktop chat, 2026-11-30 |
 | Exact model | not displayed |
 | Prompt (summary) | I asked the user for identity details and their own reflection; the user supplied their name, student ID and class time, and asked for a reflection draft plus suggestion options. |
-| Output I used | Name, ID and class time are recorded in the declaration; the required personal reflection remains pending. |
-| Problems I found in it | Class time may not be the formal group code; the user has not supplied their own reflection yet. |
-| Changes I made | Filled the supplied identity fields and kept the reflection pending. |
+| Output I used | Name, ID and class time are recorded in the declaration; the student later provided their personal reflection. |
+| Problems I found in it | Class time may not be the formal group code; that remains a detail to check against the timetable. |
+| Changes I made | Filled the supplied identity fields and included the reflection supplied by the student in §10. |
 | How I verified it | Checked the ID format and GitHub login against the submission validator's rules; group is a non-empty string. |
 
 ### 11.3 Exchange 3
@@ -378,13 +380,13 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 | Tool and date | Codex desktop chat, 2026-11-30 |
 | Exact model | not displayed |
 | Prompt (summary) | The assignment required a 200–300 word student-written reflection; I asked the user for their own reflection. |
-| Output I used | The user asked for a draft and options but has not yet supplied or selected a reflection. |
+| Output I used | The user supplied their own reflection, selecting the zero-participant validation suggestion and the single-policy Strategy concern. |
 | Problems I found in it | An assistant-written reflection would not meet the course instruction that it be the student's own words. |
-| Changes I made | Left §10 clearly marked as pending and will provide a separate scaffold, not insert AI prose as the student's reflection. |
-| How I verified it | The checker reports L14 as a known failure until the student replaces the placeholder with 200–300 personal words. |
+| Changes I made | Replaced the pending note in §10 with the 248-word reflection supplied by the student. |
+| How I verified it | Counted 248 words and reran the checker and submission validator; both are clean. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| L14 | Deliberately incomplete until the student writes the required personal reflection in their own words. |
+| none | Final checker run reports no FAIL or ERROR. |

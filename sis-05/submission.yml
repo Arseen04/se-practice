@@ -1,0 +1,50 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: Arsen Shakirov
+  student_id: 24B031126
+  group: "Monday 16:00-19:00"
+  github: Arseen04
+
+assistant:
+  tool: Codex desktop chat
+  model: not displayed
+
+project:
+  name: Splitwise Lite
+  language: python
+  origin: own
+  baseline_commit: 70f7b3f
+
+counts:
+  findings: 6
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: not-warranted
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 22
+  fail: 1
+  error: 0
+  commit: 8d46952
+  known_fails: [L14]
+
+review_findings:
+  - "R1: app.py division by zero reproduced before the guard"
+  - "R2: app.py accepted a negative total before validation"
+  - "R3: float rounding boundary produced 1.0 for 1.005"
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: no
+  ai_usage_disclosed: yes

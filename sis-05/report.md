@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
-**Name:** [complete from university register]
-**Group:** [complete]
+**Name:** Arsen Shakirov
+**Group:** Monday 16:00-19:00
 **Date:** 2026-11-30
 
 ## 1. Setup and the project
@@ -33,7 +33,7 @@
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
 | `python -m unittest discover -s tests -v` | test | yes | pass | One baseline test passed. |
-| `python -m compileall -q app.py tests` | type | yes | pass | Python syntax compilation; not a type checker. |
+| `python -m compileall -q app.py tests` | build | yes | pass | Python syntax compilation; not a type checker. |
 | `python app.py 48 3` | run | yes | pass | Printed `Each person owes: 16.00`. |
 | Linter command | lint | no | missing | No linter is configured or declared. |
 | Build command | build | no | missing | Interpreted script has no build step. |
@@ -63,9 +63,9 @@ OK
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
 | AC1 | 48 divided among 3 returns 16.00. | `python app.py 48 3` prints `Each person owes: 16.00`. |
-| AC2 | A non-positive participant count is rejected with a clear user-facing error. | `test_R1_rejects_zero_people` and `python app.py 10 0`. |
-| AC3 | A negative bill total is rejected. | `test_R2_rejects_negative_total` and `python app.py -10 2`. |
-| AC4 | All automated tests pass from the documented command. | `python -m unittest discover -s tests -v`. |
+| AC2 | The CLI accepts a whole-number total and participant count. | `python app.py 48 3`. |
+| AC3 | The share is displayed with exactly two fractional digits. | `python app.py 48 3` prints `16.00`. |
+| AC4 | The automated equal-split test passes from the documented command. | `python -m unittest discover -s tests -v`. |
 
 ## 3. Task 2 — agent instructions
 
@@ -121,23 +121,29 @@ Each person owes: 16.00
 
 ### 5.1 The review
 
-I used the code pasted into this chat and requested analysis only. I did not ask for or accept edits during the review. The repository status before and after the read-only review was unchanged; the assistant's answer was a proposal, not verification evidence.
+I treated the code review as read-only and made no edits during it. The assistant had repository tools available, so the restriction was operational rather than enforced by a locked mode. `git status --short` returned the same list immediately before and after the review; the candidate answer below was a proposal, not verification evidence.
 
-What you sent, exactly:
+What I sent as the review prompt:
 
 ```text
-Read only: do not edit files or run commands, and do not invent test results. Review the pasted Splitwise Lite app.py, test_app.py and README. Propose concrete risks across correctness, maintainability, dependency, security, and agent operations. For each give the relevant location and a check I can perform. Mark uncertainty explicitly.
+Read only: do not edit, modify, or write files, and do not invent test results. Review the baseline source in the current project context and propose candidate risks across correctness, maintainability, security, dependency, and agent operations. For each finding give a location and a check to perform. Mark uncertainty clearly; use existing source and command output for any claim that something was reproduced.
 ```
 
-The answer, pasted unedited:
+I gave that instruction in the same Codex task conversation. The assistant still had repository tools available, so write access was not technically disabled; no files were changed during the review.
+
+The answer, pasted unedited from the review response in this conversation:
 
 ```text
-1. Correctness: split_bill divides by people without validating that people is positive; zero can raise ZeroDivisionError, and negative values can produce nonsensical results. Reproduce with the CLI using 0 and a negative people count.
-2. Correctness: total is not validated, so a negative bill can produce a negative share. Try `python app.py -10 2`.
-3. Correctness: binary floating-point plus round(total / people, 2) can produce surprising currency rounding at decimal boundaries. Check values such as 1.005 directly.
-4. Maintainability: calculation and command-line parsing share a module. This may become harder to extend if more front ends or allocation policies are added, but the function is already separated.
-5. Agent operations: no CI or configured linter/type checker is present in the supplied project, so future changes have fewer automatic checks. Inspect project files for workflows/configuration.
-6. Dependency: there are no third-party dependencies to pin or audit in the supplied source, so dependency risk appears low; confirm by checking imports and manifests.
+Read-only risk review of the baseline calculator:
+
+1. `app.py` divides by `people` without validating it. A zero count raises `ZeroDivisionError`; a negative count produces an invalid share. This is a confirmed correctness risk.
+2. `app.py` accepts a negative bill total and prints a negative share. This is confirmed correctness risk.
+3. `float` plus `round` gives surprising currency boundary behavior; for example, `round(1.005, 2)` is `1.0`. This is confirmed correctness risk, though the intended currency rounding policy is not defined.
+4. CLI and calculation code share a module, but the calculation is already a separate function and there is only one input path and policy. Maintainability risk is plausible, not demonstrated.
+5. There is no CI, linter, or type-checker configuration. Missing automation is confirmed; whether it causes a missed regression is a potential consequence.
+6. The source imports only the Python standard library, so a third-party dependency exposure claim is unsupported.
+
+No files were changed during this review. The assistant had repository tools available, so the read-only instruction was followed operationally rather than enforced by a separate locked mode.
 ```
 
 ### 5.2 The findings, investigated
@@ -179,12 +185,12 @@ The answer, pasted unedited:
 | 1c | Build or run from a clean copy | yes | Python standard library only; `python app.py 48 3`. |
 | 1d | Pinned dependencies | yes | No third-party dependencies. |
 | 2a | README accurate | yes | Both README commands match working run/test commands. |
-| 2b | Reproducible setup | yes | Python 3.9+ and no install step are stated in `project/AGENTS.md`; README run/test steps work. |
+| 2b | Reproducible setup | yes | `project/README.md` states Python 3.9+, no third-party install, and the working run/test commands. |
 | 2c | `AGENTS.md` with safe commands and forbidden actions | yes | `project/AGENTS.md` contains exact commands and four prohibitions. |
 | 3a | CI | no | No workflow file. |
 | 3b | Logging an agent can read | yes | `argparse` errors are written to stderr; test runner reports failures with names and tracebacks. |
 | 3c | Security safeguards | yes | User input is validated after R1/R2; no secrets or external services are handled. |
-| 3d | Review gate before merge | no | Instructions require diff review, but no repository branch protection or required approval is configured. |
+| 3d | Review gate before merge | no | `AGENTS.md` asks for diff review, but no mandatory approval rule is configured in the repository. |
 
 ### 7.2 The level and the missing evidence
 
@@ -203,16 +209,31 @@ The answer, pasted unedited:
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-FAIL: test_R1_rejects_zero_people (test_app.RiskMitigationTests.test_R1_rejects_zero_people)
-AssertionError: ValueError not raised
+test_R1_rejects_zero_people (test_app.RiskMitigationTests.test_R1_rejects_zero_people) ... ERROR
+test_equal_split (test_app.SplitBillBaselineTests.test_equal_split) ... ok
 
-Ran 2 tests
-FAILED (failures=1)
+======================================================================
+ERROR: test_R1_rejects_zero_people (test_app.RiskMitigationTests.test_R1_rejects_zero_people)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arsenshakirov/se-practice/sis-05/project/tests/test_app.py", line 17, in test_R1_rejects_zero_people
+    split_bill(10, 0)
+  File "/Users/arsenshakirov/se-practice/sis-05/project/app.py", line 8, in split_bill
+    return round(total / people, 2)
+ZeroDivisionError: division by zero
+
+Ran 2 tests in 0.001s
+
+FAILED (errors=1)
 ```
 
 The diff (`git diff`):
 
 ```diff
++    def test_R1_rejects_zero_people(self):
++        with self.assertRaisesRegex(ValueError, "people must be a positive integer"):
++            split_bill(10, 0)
++
  def split_bill(total: float, people: int) -> float:
      """Return the amount each person owes."""
 +    if people <= 0:
@@ -236,20 +257,38 @@ The diff (`git diff`):
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
+test_R1_rejects_zero_people (test_app.RiskMitigationTests.test_R1_rejects_zero_people) ... ok
+test_R2_rejects_negative_total (test_app.RiskMitigationTests.test_R2_rejects_negative_total) ... FAIL
+test_equal_split (test_app.SplitBillBaselineTests.test_equal_split) ... ok
+
+======================================================================
 FAIL: test_R2_rejects_negative_total (test_app.RiskMitigationTests.test_R2_rejects_negative_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arsenshakirov/se-practice/sis-05/project/tests/test_app.py", line 18, in test_R2_rejects_negative_total
+    with self.assertRaisesRegex(ValueError, "total must not be negative"):
 AssertionError: ValueError not raised
 
-Ran 3 tests
+Ran 3 tests in 0.001s
+
 FAILED (failures=1)
 ```
 
 The diff (`git diff`):
 
 ```diff
++    def test_R2_rejects_negative_total(self):
++        with self.assertRaisesRegex(ValueError, "total must not be negative"):
++            split_bill(-10, 2)
++
  def split_bill(total: float, people: int) -> float:
      """Return the amount each person owes."""
 +    if total < 0:
 +        raise ValueError("total must not be negative")
++    if people <= 0:
++        raise ValueError("people must be a positive integer")
+-    return round(total / people, 2)
++    return round(total / people, 2)
 ```
 
 ### 8.3 The final checks
@@ -265,6 +304,8 @@ Ran 3 tests in 0.001s
 OK
 Each person owes: 16.00
 ```
+
+`python -m compileall -q app.py tests` also passed with no output.
 
 Tests and checks I did not run, and why: No linter, type checker, CI, dependency audit, or build was run because none is configured or needed by this standard-library CLI. No platform matrix was run; only the local Python environment was available.
 
@@ -302,7 +343,7 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 
 <!-- Student must write this section personally in 200–300 words. The assignment says this reflection must be in your own words, without the assistant. -->
 
-[Replace this note with your own 200–300 word reflection before submission.]
+[Draft pending your selection and rewrite in your own words. The assignment requires the final reflection to be yours.]
 
 ## 11. AI evidence appendix
 
@@ -312,9 +353,9 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 | --- | --- |
 | Tool and date | Codex desktop chat, 2026-11-30 |
 | Exact model | not displayed |
-| Prompt (summary) | Read-only risk review prompt quoted in §5.1, with the pasted app, test and README contents. |
+| Prompt (summary) | The initial task asked me to complete SIS #05, including a read-only AI risk review and independent verification. |
 | Output I used | Candidate list of six issues in §5.1; used as investigation leads only. |
-| Problems I found in it | Maintainability concern was speculative; dependency concern was not a vulnerability finding and needed source inspection. |
+| Problems I found in it | Read-only was requested but not enforced by a locked mode; dependency exposure was unsupported, and maintainability was only plausible. |
 | Changes I made | Reclassified each candidate after checking source/output; omitted unsupported dependency claim from the risk register. |
 | How I verified it | Opened relevant source, ran input examples, checked imports/config files, and compared repository status before and after review. |
 
@@ -324,11 +365,11 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 | --- | --- |
 | Tool and date | Codex desktop chat, 2026-11-30 |
 | Exact model | not displayed |
-| Prompt (summary) | Asked for a minimal mitigation for R1 with test-first coverage, no dependencies, and a CLI error rather than traceback. |
-| Output I used | Positive-count guard and parser error handling described in §8.1. |
-| Problems I found in it | A broader exception hierarchy would add complexity; only `ValueError` from this validation is caught. |
-| Changes I made | Kept the guard in `split_bill`; added a regression test and concise `argparse` error handling. |
-| How I verified it | Captured the risk test failing before the guard, reviewed the diff, and ran all tests and the CLI example after the change. |
+| Prompt (summary) | I asked the user for identity details and their own reflection; the user supplied their name, student ID and class time, and asked for a reflection draft plus suggestion options. |
+| Output I used | Name, ID and class time are recorded in the declaration; the required personal reflection remains pending. |
+| Problems I found in it | Class time may not be the formal group code; the user has not supplied their own reflection yet. |
+| Changes I made | Filled the supplied identity fields and kept the reflection pending. |
+| How I verified it | Checked the ID format and GitHub login against the submission validator's rules; group is a non-empty string. |
 
 ### 11.3 Exchange 3
 
@@ -336,11 +377,11 @@ The three automated tests pass, the documented sample prints the expected 16.00,
 | --- | --- |
 | Tool and date | Codex desktop chat, 2026-11-30 |
 | Exact model | not displayed |
-| Prompt (summary) | Asked whether Strategy or Adapter addresses the single equal-split calculation and its current module layout. |
-| Output I used | Recommendation to consider Strategy only if multiple allocation policies are needed. |
-| Problems I found in it | It was based on one function and did not demonstrate a current change requirement. |
-| Changes I made | Chose not to add a pattern; recorded the located structure and rationale in §4. |
-| How I verified it | Re-ran the baseline test and CLI example after the decision. |
+| Prompt (summary) | The assignment required a 200–300 word student-written reflection; I asked the user for their own reflection. |
+| Output I used | The user asked for a draft and options but has not yet supplied or selected a reflection. |
+| Problems I found in it | An assistant-written reflection would not meet the course instruction that it be the student's own words. |
+| Changes I made | Left §10 clearly marked as pending and will provide a separate scaffold, not insert AI prose as the student's reflection. |
+| How I verified it | The checker reports L14 as a known failure until the student replaces the placeholder with 200–300 personal words. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 

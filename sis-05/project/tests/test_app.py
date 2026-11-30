@@ -14,5 +14,10 @@ class RiskMitigationTests(unittest.TestCase):
             split_bill(10, 0)
 
 
+    def test_R2_rejects_negative_total(self):
+        with self.assertRaisesRegex(ValueError, "total must not be negative"):
+            split_bill(-10, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

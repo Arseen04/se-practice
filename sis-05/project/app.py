@@ -5,6 +5,8 @@ import argparse
 
 def split_bill(total: float, people: int) -> float:
     """Return the amount each person owes."""
+    if total < 0:
+        raise ValueError("total must not be negative")
     if people <= 0:
         raise ValueError("people must be a positive integer")
     return round(total / people, 2)

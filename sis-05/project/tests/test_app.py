@@ -8,5 +8,11 @@ class SplitBillBaselineTests(unittest.TestCase):
         self.assertEqual(split_bill(48, 3), 16.0)
 
 
+class RiskMitigationTests(unittest.TestCase):
+    def test_R1_rejects_zero_people(self):
+        with self.assertRaisesRegex(ValueError, "people must be a positive integer"):
+            split_bill(10, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

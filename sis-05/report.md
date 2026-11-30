@@ -11,7 +11,7 @@
 | Project (name, and what it does in one line) | Splitwise Lite, a CLI that divides a bill equally. |
 | Language and stack | Python 3.9+, standard library only. |
 | Where it comes from (my own / Smart Campus / other: say what) | Small non-sensitive project created in this repository for SIS #05. |
-| Baseline commit — the project brought in unchanged (§3 of the README) | `70f7b3f` |
+| Baseline commit — the project brought in unchanged (§3 of the README) | `e5013af` |
 | Assistant (tool) | Codex desktop chat |
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Local computer, in `sis-05/project/` |

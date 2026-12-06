@@ -1,0 +1,1 @@
+No low-code builder was configured: this environment has no authenticated builder session or free-plan project to use. I did not create a mock and do not count any low-code result as tested. Consequently, there is no builder export. The required low-code working screenshots are absent; a real build, export, screenshots, and T1–T8 run remain outstanding.

@@ -151,12 +151,12 @@ Command: `(cd week-13/app && node --test)`
 
 | | |
 | --- | --- |
-| Pull request URL | Pending creation after publishing `week-13` |
+| Pull request URL | https://github.com/Arseen04/se-practice/pull/15 |
 | Base ← compare | `week-13` ← `fix/duration-feedback` |
 | Title | Improve the 121-minute duration feedback |
-| Issues linked | #13 and #14 (intended in PR description) |
+| Issues linked | #13 and #14 |
 
-Proposed description (not posted):
+Description as posted on GitHub:
 
 ```text
 ## Problem
@@ -170,10 +170,10 @@ The `too_long` response does not tell the student what they entered or how to fi
 `node --test`: 7 passed, 0 failed. C1–C7 keep the expected reason codes and bookings.
 
 ## Risks
-Only the `too_long` message changes. The reason code and availability decision remain unchanged. The required before/after screenshots are still missing.
+Only the `too_long` message changes. Required before/after screenshots are not attached yet.
 
 ## Merge gate
-Please review the boundary at C2 (120 minutes) and C3 (121 minutes). Do not merge until a classmate approves, all review questions are answered, and all five gates pass.
+This PR is awaiting an independent classmate review. Do not merge until review questions are answered and all five gates pass.
 ```
 
 ## 7. Task 6 — the human code review
@@ -186,8 +186,8 @@ Please review the boundary at C2 (120 minutes) and C3 (121 minutes). Do not merg
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | No classmate review received. | No PR exists to review. | no |
-| 2 | No classmate review received. | No PR exists to review. | no |
+| 1 | No classmate review received. | PR #15 is open, but no classmate has reviewed it yet. | no |
+| 2 | No classmate review received. | The independent reviewer and comments are still pending. | no |
 
 **Decision:** no review; merge gate is NO MERGE.
 
@@ -276,9 +276,9 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | no | Issues #13 and #14 are complete and #14 links to #13; PR not yet created to link them there. |
+| Issue is clear and linked to the PR | yes | PR #15 references #13 and #14; issue #14 links back to #13. |
 | Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` contains only the message line and the new test file; no secrets found in this diff. |
-| Required tests pass and evidence is visible | no | `node --test` passes 7/7, but required screenshots and remote PR evidence are absent. |
+| Required tests pass and evidence is visible | no | The feature suite passes 7/7 and results are in the report; required screenshots are absent. |
 | Reviewer questions are answered | no | No classmate review or review questions exist. |
 | Human reviewer approves before merge | no | No classmate reviewer approval exists. |
 
@@ -292,9 +292,9 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 `git log --oneline --graph -n 12` on local `week-13` (no merge performed):
 
 ```text
+* c7ebdd7 week-13: record issues and refreshed feature diff
 * 027d978 week-13: record NO MERGE gates and checker findings
 * 0734090 week-13: record test evidence and honest merge gate
-* 57a8e4c week-13: baseline with README and .gitignore
 ```
 
 ### 9.4 The evidence trace
@@ -304,14 +304,14 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | Issue IDs | #13 (message) and #14 (regression test, Related to #13) |
 | Branch | `week-13` → local `fix/duration-feedback` |
 | Commit IDs | Baseline `57a8e4c`; feature commits `5349102` (#13), `464e51e` (#14) |
-| Pull request | None created |
+| Pull request | #15: https://github.com/Arseen04/se-practice/pull/15, open into `week-13` |
 | Reviewer | None arranged |
 | Test result | Baseline: zero tests present; feature branch: 7 passed, 0 failed; C1–C7 reason codes unchanged |
-| Final merge status | NO MERGE; all external review gates remain unmet |
+| Final merge status | NO MERGE; independent review and evidence gates remain unmet |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-The checker returned **11 PASS, 10 FAIL, 0 ERROR**. These are the 10 declared failures:
+The checker returned **12 PASS, 9 FAIL, 0 ERROR**. These are the 9 declared failures:
 
 | Check | Why it stays |
 | --- | --- |
@@ -321,7 +321,6 @@ The checker returned **11 PASS, 10 FAIL, 0 ERROR**. These are the 10 declared fa
 | E3 | No PR conversation exists to screenshot. |
 | L1 | Classmate reviewer and classmate PR are not available. |
 | L4 | Feature commits reference #13 and #14; checker currently cannot resolve the test path on the unmerged target branch. |
-| L6 | No remote PR exists. |
 | L7–L8 | Neither classmate review took place. |
 | L11 | NO MERGE is recorded because issue and independent review gates remain unmet. |
 | L13 | Reflection left for the student to write in their own words. |

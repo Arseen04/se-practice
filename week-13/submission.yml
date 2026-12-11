@@ -17,7 +17,7 @@ project:
 
 workflow:
   issues: [13, 14]
-  pull_request:
+  pull_request: 15
   reviewer:
   reviewed_pr:
   decision: no-merge
@@ -28,11 +28,11 @@ counts:
   findings_confirmed: 3
 
 checker:
-  pass: 11
-  fail: 10
+  pass: 12
+  fail: 9
   error: 0
-  commit: 027d978
-  known_fails: [A1, E1, E2, E3, L1, L4, L6, L7, L8, L13]
+  commit: c7ebdd7
+  known_fails: [A1, E1, E2, E3, L1, L4, L7, L8, L13]
 
 review_findings:
   - "C3: the too_long message names entered 121, the 120-minute limit, and a next step."

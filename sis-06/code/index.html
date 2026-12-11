@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantry Portion Checker</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#17211b;background:#f2f5ef}body{max-width:680px;margin:8vh auto;padding:0 20px}
+main{background:white;border:1px solid #d7e0d5;border-radius:16px;padding:28px;box-shadow:0 12px 35px #20352512}h1{margin-top:0;color:#255b3d}p{color:#526257}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:6px;font-weight:600}input{font:inherit;padding:10px;border:1px solid #b8c6b8;border-radius:8px}button{grid-column:1/-1;padding:12px;border:0;border-radius:8px;background:#28633f;color:white;font:inherit;font-weight:700;cursor:pointer}
+#result,#error{min-height:1.5em;margin-top:20px;font-weight:700}#result{color:#1d603b}#error{color:#a32929}@media(max-width:520px){form{grid-template-columns:1fr}}
+</style></head>
+<body><main><h1>Pantry Portion Checker</h1><p>Scale one fictional recipe ingredient from its original serving count.</p>
+<form id="portion-form">
+<label>Ingredient name<input name="name" value="oats" maxlength="60" required></label>
+<label>Unit<input name="unit" value="cup" maxlength="60" required></label>
+<label>Original servings<input name="originalServings" type="number" min="1" max="20" step="1" value="2" required></label>
+<label>Desired servings<input name="desiredServings" type="number" min="1" max="20" step="1" value="4" required></label>
+<label>Original quantity<input name="quantity" type="number" min="0.000001" max="10000" step="any" value="1.5" required></label>
+<button type="submit">Calculate amount</button></form>
+<div id="result" aria-live="polite"></div><div id="error" role="alert" aria-live="assertive"></div></main>
+<script type="module" src="./output.js"></script></body></html>

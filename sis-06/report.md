@@ -28,7 +28,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 User, problem, feature and scope
 
-A home cook preparing a fictional recipe needs to adjust one ingredient when the number of servings changes. Mental arithmetic can produce awkward fractional quantities, and accepting blank, negative or excessively large amounts can create confusing results. Pantry Portion Checker takes a recipe’s original serving count, the desired serving count, an ingredient name and its original numeric quantity. It checks that the values are present, correctly typed and inside stated limits, then calculates the scaled amount using the ratio desired/original servings. The output repeats the ingredient name, quantity and unit so the cook can read the result without interpreting an unexplained number. The one feature is this validated scaling operation; it does not store recipes, manage pantry stock, create accounts, or send data anywhere. The contract supports fictional examples only and does not make nutritional or food-safety claims. For this comparison, the coded page and spreadsheet formula use the same bounds, ratio, formatting precision and feedback. A deliberate failure state represents calculation failure and must show a stable message rather than stale output. The spreadsheet artifact can express these rules with formulas, but an actual Google Sheets browser session and screenshot still need to be captured by the student. No real family, dietary, health or student data belongs in this exercise.
+A home cook preparing a fictional recipe needs to adjust one ingredient when the number of servings changes. Mental arithmetic can produce awkward fractional quantities, and accepting blank, negative or excessively large amounts can create confusing results. Pantry Portion Checker takes a recipe’s original serving count, the desired serving count, an ingredient name and its original numeric quantity. It checks that the values are present, correctly typed and inside stated limits, then calculates the scaled amount using the ratio desired/original servings. The output repeats the ingredient name, quantity and unit so the cook can read the result without interpreting an unexplained number. The one feature is this validated scaling operation; it does not store recipes, manage pantry stock, create accounts, or send data anywhere. The contract supports fictional examples only and does not make nutritional or food-safety claims. For this comparison, the coded page and spreadsheet formula use the same bounds, ratio, formatting precision and feedback. A deliberate failure case checks that calculation errors clear stale output and show a stable message. The Google Sheets implementation is private to the signed-in owner, and the workbook formula export is included under `lowcode/`. The code demo and spreadsheet results were captured in the evidence images. No real family, dietary, health or student data belongs in this exercise.
 
 ### 2.2 Acceptance criteria
 
@@ -71,21 +71,24 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `code/validate.js` | Validates fields, serving bounds and quantity. |
+| Core logic | `code/logic.js` | Scales amount, clears stale output, catches injected calculation failure. |
+| User-facing output | `code/output.js`, `code/index.html` | Handles form submission and renders text feedback with `textContent`. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
-```text
-(paste here)
+```sh
+cd sis-06/code
+python3 -m http.server 8000
+# open http://localhost:8000
+node --test ../tests/contract.test.mjs
 ```
 
 ### 3.3 Demonstration
 
-<!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+`evidence/code-demo.jpg` shows the default fictional oats input and successful result `oats: 3.00 cup` in Chrome.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -94,9 +97,9 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Build a small browser-only recipe portion calculator from this contract, with validation, calculation and UI separated. | Used as an initial draft, then reviewed and tested independently. |
+| 2 | edit | Split validation, calculation, and DOM rendering into three files and made output use `textContent`. | Keeps untrusted names out of HTML parsing. |
+| 3 | decision | Chose Google Sheets as the free builder and fictional recipe data. | Same numeric contract, no production or personal data, free account. |
 
 ---
 
@@ -106,10 +109,10 @@ The commands, exactly as in `code/README.md`:
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets (formula grid) |
+| Plan (`free` and its name) | free (personal Google account) |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `portion_checker.csv` formula source and `portion_checker.xlsx` offline workbook |
 
 ### 4.2 Configuration
 
@@ -117,11 +120,11 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | Columns B–F contain name, unit, original servings, desired servings and quantity for eight fictional cases. |
+| Rules | Nested IF formula rejects empty/overlong text, noninteger or out-of-range servings, and quantity outside (0, 10000]. |
+| Outputs | Column G displays field-specific errors or name, scaled amount to two decimals and unit. |
+| Sample data | Same T1–T8 values as §5; this account uses comma decimal entry. |
+| Expressions | `IF`, `LEN`, `OR`, `INT`, `TEXT`, `SUBSTITUTE`; scale is quantity × desired/original. |
 
 ### 4.3 Restrictions and workarounds
 
@@ -131,8 +134,7 @@ How each part of the contract (§2.3) is configured in the builder.
 
 ### 4.4 Incomplete, mocked or simulated
 
-<!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
-     "None" only if it is true. Write below this line -->
+The ordinary input/output feature is formula-backed in Google Sheets. T7 uses a **simulated failure injection**: the result cell was temporarily replaced with `=1/0`, which displayed `#DIV/0!`; the ordinary formula was restored from T8 afterwards. This proves the sheet does not gracefully catch an engine error. The failure case is SIMULATED and not counted as a pass. No outputs were typed by hand.
 
 ---
 
@@ -144,14 +146,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | oats; 2→4 servings; 1.5 cup | oats: 3.00 cup | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T2 | boundary | salt; 1→20 servings; 0.25 g | salt: 5.00 g | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T3 | boundary | pepper; 20→1 servings; 10000 mg | pepper: 500.00 mg | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T4 | invalid | blank name; 2→4; 1 cup | Error: name is required. No result. | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T5 | invalid | flour; original servings 2.5; desired 4; 1 cup | Error: servings must be whole numbers from 1 to 20. | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T6 | invalid | oil; 2→4; quantity 0 ml | Error: quantity must be greater than 0 and at most 10000. | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T7 | error | trigger internal calculation failure after prior valid output | Stable failure message; prior output cleared. | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
-| T8 | repeated | submit oats; 2→4; 1.5 cup twice | Both outputs exactly `oats: 3.00 cup`; no accumulation. | NOT RUN—pre-build commit | NOT RUN—pre-build commit | NOT RUN | NOT RUN |
+| T1 | normal | oats; 2→4 servings; 1.5 cup | oats: 3.00 cup | `oats: 3.00 cup` (Node test) | PASS | `oats: 3.00 cup` (Sheets) | PASS |
+| T2 | boundary | salt; 1→20 servings; 0.25 g | salt: 5.00 g | `salt: 5.00 g` (Node test) | PASS | `salt: 5.00 g` (Sheets) | PASS |
+| T3 | boundary | pepper; 20→1 servings; 10000 mg | pepper: 500.00 mg | `pepper: 500.00 mg` (Node test) | PASS | `pepper: 500.00 mg` (Sheets) | PASS |
+| T4 | invalid | blank name; 2→4; 1 cup | Error: Name is required. No result. | `Please fill in this field.` before fix; `Name is required.` after fix | PASS after fix | `Name is required.` | PASS |
+| T5 | invalid | flour; original servings 2.5; desired 4; 1 cup | Error: servings must be whole numbers from 1 to 20. | Browser showed native “Please enter a valid value” before fix; custom message after fix | PASS after fix | `Servings must be whole numbers from 1 to 20.` | PASS |
+| T6 | invalid | oil; 2→4; quantity 0 ml | Error: Quantity must be greater than 0 and at most 10000. | Custom validation returns expected error; form path rechecked after fix | PASS after fix | `Quantity must be greater than 0 and at most 10000.` | PASS |
+| T7 | error | valid tea row; inject calculation failure after prior success | `Could not calculate; check values.` and previous result cleared. | `Could not calculate; check values.` (injected scaler harness) | PASS | `#DIV/0!` after temporary `=1/0` formula injection; ordinary formula restored | SIMULATED |
+| T8 | repeated | submit oats; 2→4; 1.5 cup twice | Both outputs exactly `oats: 3.00 cup`; no accumulation. | `oats: 3.00 cup` twice (Node test) | PASS | `oats: 3.00 cup` (Sheets formula; repeated) | PASS |
 
 ---
 

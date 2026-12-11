@@ -4,7 +4,7 @@ Browser-native HTML and JavaScript. No build step and no third-party packages.
 
 ```sh
 cd sis-06/code
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 # open http://localhost:8000 in a browser
 ```
 

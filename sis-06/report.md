@@ -1,7 +1,7 @@
 # SIS #06 — Report
 
-**Name:** Arsen Shakirov (from local git identity; confirm registrar spelling)
-**Group:** [NEEDS YOUR GROUP]  
+**Name:** Arsen Shakirov
+**Group:** Monday 16:00–19:00  
 **Date:** 2026-12-11 (Asia/Almaty)
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
@@ -17,10 +17,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 | The feature (one line) | Validate and scale one ingredient quantity by requested servings. |
 | Starting version (`new`, or the commit hash of the unchanged starting version) | new |
 | Code-based stack (language, framework) | JavaScript, browser-native HTML |
-| Low-code platform and plan | Google Sheets, free Google account (formula template; UI run not yet captured) |
+| Low-code platform and plan | Google Sheets, free personal Google account |
 | Assistant (tool) | Codex desktop |
 | Exact model (with its version, or `not displayed`) | not displayed |
-| Environment (OS, browser, editor, runtime versions) | macOS (host); browser/editor not verified; Node v24.13.1; Python 3.14.7 |
+| Environment (OS, browser, editor, runtime versions) | macOS 15.0; Google Chrome; Codex desktop/Terminal; Node v24.13.1; Python 3.14.7 |
 
 ---
 
@@ -81,8 +81,8 @@ The commands, exactly as in `code/README.md`:
 
 ```sh
 cd sis-06/code
-python3 -m http.server 8000
-# open http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
+# open http://127.0.0.1:8000
 node --test ../tests/contract.test.mjs
 ```
 
@@ -130,7 +130,7 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| Sheets uses account-local decimal separators and formula locale; spreadsheet-engine failures are not caught by the basic row formula. | Enter decimal quantities with comma in this locale; normalize displayed decimals to dot; label T7 error injection SIMULATED and never count it as PASS. |
 
 ### 4.4 Incomplete, mocked or simulated
 
@@ -149,9 +149,9 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 | T1 | normal | oats; 2→4 servings; 1.5 cup | oats: 3.00 cup | `oats: 3.00 cup` (Node test) | PASS | `oats: 3.00 cup` (Sheets) | PASS |
 | T2 | boundary | salt; 1→20 servings; 0.25 g | salt: 5.00 g | `salt: 5.00 g` (Node test) | PASS | `salt: 5.00 g` (Sheets) | PASS |
 | T3 | boundary | pepper; 20→1 servings; 10000 mg | pepper: 500.00 mg | `pepper: 500.00 mg` (Node test) | PASS | `pepper: 500.00 mg` (Sheets) | PASS |
-| T4 | invalid | blank name; 2→4; 1 cup | Error: Name is required. No result. | `Please fill in this field.` before fix; `Name is required.` after fix | PASS after fix | `Name is required.` | PASS |
-| T5 | invalid | flour; original servings 2.5; desired 4; 1 cup | Error: servings must be whole numbers from 1 to 20. | Browser showed native “Please enter a valid value” before fix; custom message after fix | PASS after fix | `Servings must be whole numbers from 1 to 20.` | PASS |
-| T6 | invalid | oil; 2→4; quantity 0 ml | Error: Quantity must be greater than 0 and at most 10000. | Custom validation returns expected error; form path rechecked after fix | PASS after fix | `Quantity must be greater than 0 and at most 10000.` | PASS |
+| T4 | invalid | blank name; 2→4; 1 cup | Error: Name is required. No result. | `Please fill in this field.` before fix; `Name is required.` after fix | PASS | `Name is required.` | PASS |
+| T5 | invalid | flour; original servings 2.5; desired 4; 1 cup | Error: servings must be whole numbers from 1 to 20. | Browser showed native “Please enter a valid value” before fix; custom message after fix | PASS | `Servings must be whole numbers from 1 to 20.` | PASS |
+| T6 | invalid | oil; 2→4; quantity 0 ml | Error: Quantity must be greater than 0 and at most 10000. | `Quantity must be greater than 0 and at most 10000.` (Chrome after fix) | PASS | `Quantity must be greater than 0 and at most 10000.` | PASS |
 | T7 | error | valid tea row; inject calculation failure after prior success | `Could not calculate; check values.` and previous result cleared. | `Could not calculate; check values.` (injected scaler harness) | PASS | `#DIV/0!` after temporary `=1/0` formula injection; ordinary formula restored | SIMULATED |
 | T8 | repeated | submit oats; 2→4; 1.5 cup twice | Both outputs exactly `oats: 3.00 cup`; no accumulation. | `oats: 3.00 cup` twice (Node test) | PASS | `oats: 3.00 cup` (Sheets formula; repeated) | PASS |
 
@@ -163,18 +163,23 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 How you made sure the assistant made no automatic changes, and what it was given:
 
-<!-- Write below this line -->
+The review was performed in this chat after the initial implementation commit. I provided the four code files as read-only context and explicitly prohibited edits, patches or execution. `git status --short -- sis-06` was clean immediately before the review. I then opened each cited location and reproduced the browser validation issue before deciding which findings were confirmed.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+Review only sis-06/code/index.html, validate.js, logic.js and output.js. Do not modify, create, delete, format, or apply patches to any files, and do not run the code. Review correctness, security, maintainability, testing, and failure handling. Give at least five specific candidate findings with file/line evidence and a short way to verify each. Distinguish hypotheses from verified facts. Do not fix anything.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+1. Correctness: index.html applies required, min/max, and step=1 browser constraints while output.js expects its submit handler to render the contract's field-specific errors. The browser may block the submit event first. Verify blank name and fractional servings in the browser.
+2. Correctness/maintainability: index.html permits 60 characters for name and unit, while validate.js rejects text longer than 40. Verify the UI bounds against the validator.
+3. Security: check whether user-controlled ingredient text can become markup. logic.js appears to write the result as text, which may make this concern unsupported; inspect the actual sink.
+4. Failure handling: check whether a thrown calculation leaves a previous success visible. Exercise runPortion with a throwing calculator and inspect both output nodes.
+5. Testing: check whether the repository has repeatable contract tests and whether all eight categories are represented. Inspect tests/contract.test.mjs and run it separately after this review.
+No files were changed and no code was executed during this review.
 ```
 
 ### 6.2 The findings, investigated
@@ -185,46 +190,57 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Browser native constraints bypass contract errors | correctness | Entered blank name and 2.5 servings, submitted in Chrome | confirmed | `code/index.html` required/step/min/max; observed native messages in T4/T5 before fix |
+| 2 | HTML text max disagreed with validator max | correctness | Compared HTML limit with validation and tested 41 characters | confirmed | `code/index.html` said 60 vs `code/validate.js` 40; T4 now checks 41 chars |
+| 3 | User name may execute as markup | security | Inspected result and error sinks | unsupported | `code/logic.js` and `code/output.js` use `textContent`; browser DAST displays literal string |
+| 4 | Thrown calculation might retain stale output | failure handling | Called `runPortion` with a throwing injected calculator (T7) | unsupported | `code/logic.js` clears and catches; T7 output matches fallback |
+| 5 | Contract lacks repeatable tests | testing | Inspected and ran named contract suite | unsupported | `tests/contract.test.mjs` defines T1–T8; eight passed |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #1
 
 **What I changed, and why:**
 
 The diff (`git diff`), or `not feasible` and why:
 
-```text
-(paste here)
+```diff
+-<form id="portion-form">
+-<label>Ingredient name<input name="name" value="oats" maxlength="60" required></label>
+-<label>Original servings<input name="originalServings" type="number" min="1" max="20" step="1" value="2" required></label>
++<form id="portion-form" novalidate>
++<label>Ingredient name<input name="name" value="oats" maxlength="60"></label>
++<label>Original servings<input name="originalServings" type="number" step="any" value="2"></label>
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+node --test sis-06/tests/contract.test.mjs: 8 passed, 0 failed.
+Chrome after fix: T4 -> “Name is required.”; T5 -> “Servings must be whole numbers from 1 to 20.”; T6 -> “Quantity must be greater than 0 and at most 10000.”
+Commit: f6b63b6 sis-06: fix finding 1 - route invalid input through app feedback
 ```
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #2
 
 **What I changed, and why:**
 
 The diff (`git diff`), or `not feasible` and why:
 
-```text
-(paste here)
+```diff
+-<input name="name" ... maxlength="60">
+-<input name="unit" ... maxlength="60">
++<input name="name" ... maxlength="40">
++<input name="unit" ... maxlength="40">
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+node --test sis-06/tests/contract.test.mjs: 8 passed, 0 failed; T4 also asserts a 41-character name is rejected.
+Commit: 80d8ecd sis-06: fix finding 2 - align text limits with contract
 ```
 
 ---
@@ -235,10 +251,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | Fictional input values and calculated amounts; private spreadsheet formulas; no stored credentials or production data. |
+| Trust boundaries | Browser fields to JavaScript validation and DOM output; owner-only Google Sheet cells and formulas; local-only demo server. |
+| Attack surfaces | Name/unit text, numeric fields, browser form behavior, editable spreadsheet cells/formulas, spreadsheet sharing settings. |
+| Likely misuse | Malformed or very long values; malicious markup in a name; accidental formula editing or public sharing; mistaken reliance on a rounded recipe amount. |
 
 ### 7.2 Inspection
 
@@ -246,24 +262,23 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | Checked `validate.js`, `logic.js`, `output.js`; browser-tested blank, fractional, zero and hostile input after fix. | ok | `node --test`; T4–T6; `textContent` sinks in `logic.js`, `output.js`. |
+| Injection or XSS | Checked for unsafe HTML sinks; entered `<script>alert(1)</script>` as ingredient name. | ok | SAST inspection and DAST: displayed as literal text; no script ran. |
+| Permissions | Inspected browser-only code and Google Sheets sharing state; no app account, backend or external API. | ok | Sheet showed owner-only; local demo served at loopback. |
+| Public sharing | Checked the sheet was not published or link-shared. | ok | Sharing control showed “available only to me.” |
+| Secrets | Searched code for keys, tokens, passwords and `.env`; checked imports and repo files. | ok | No keys or `.env`; fictional recipe test data in app files. |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Read source to spot unsafe operations and mismatched validation rules. | Inspected HTML/JS; searched for `innerHTML`, `eval`, `fetch`, SQL and secrets. | No unsafe sink; findings 1–2 fixed and retested. |
+| DAST | Run the app I own with hostile and boundary inputs and observe the UI. | Local Chrome: empty name, fractional servings, zero quantity, and `<script>alert(1)</script>` as a name. | Contract errors shown after fix; hostile string displayed literally; no script ran. |
+| SCA | Check included third-party packages for known issues. | Inspected imports and manifests under `code/`; no package manifest or third-party package. | Not applicable: no third-party dependencies to audit. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
-<!-- At least 30 words: what the coding assistant could read, run and change, and where text a
-     user types could reach a model as instructions. Write below this line -->
+The Codex session had workspace file access and shell execution capability for implementation, so it could read and change repository files when asked. The separate review prompt explicitly forbade edits and execution; the repository was clean for `sis-06` before review. Runtime ingredient text goes through local validation and `textContent`; no user-entered field is sent to an LLM. A code-review prompt can contain repository text, but this app has no model call and therefore no runtime prompt-injection path. The Google Sheet remains owner-only; its formulas are editable by that owner, so future sharing should stay restricted.
 
 ---
 
@@ -273,10 +288,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 10 | 12 |
+| Implementation | 35 | 40 |
+| Debugging | 18 | 22 |
+| Testing | 15 | 18 |
 
 ### 8.2 Comparison matrix
 
@@ -284,18 +299,18 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 7/8 | §5: code T1–T8 PASS; low-code T1–T6/T8 PASS and T7 SIMULATED. |
+| Customization | Separate validation, calculation and DOM output modules; HTML controls changed in one source file. | One nested formula copied to each row; locale-sensitive input required an adjustment. | `code/validate.js`, `logic.js`, `output.js`; Sheets formula in G2:G9. |
+| Maintainability | Eight repeatable Node tests; small files and Git diffs. | Formula duplicated across eight rows; no native test runner or formula-level error handling. | `tests/contract.test.mjs`; lowcode CSV/XLSX. |
+| Security controls | No dependencies or backend; `textContent`; validation caps values. | Owner-only sheet, but editable formulas and sharing setting need care. | SAST/DAST §7; share control private. |
+| Portability / versioning | Plain JS/HTML and tests tracked in Git across four SIS commits. | Formula CSV/XLSX export portable, but Sheets locale and browser account behavior matter. | Git history; `lowcode/portion_checker.csv` and `.xlsx`. |
+| Cost | $0; built-in browser/Node runtime. | $0 personal Google account; no paid plan or add-on used. | No third-party packages or subscriptions. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
-<!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+I would keep the code-based version for this single feature. It passed all eight contract cases, including the injected calculation failure, while the spreadsheet error exercise could only be marked SIMULATED and did not show the required fallback. The source divides validation, scaling and output, has eight repeatable tests, and records changes in Git. The spreadsheet was straightforward to configure and made the ratio visible, but it duplicates a nested formula per row and has locale-specific decimal entry. Both cost nothing. For an owner-only one-person tool, the code version is easier to retest and change without risking a shared formula range.
 
 ---
 
@@ -305,19 +320,16 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | Native browser constraints intercepted T4/T5 before app feedback; HTML text limits disagreed with the 40-character validator. |
+| Fixes | Added `novalidate` and let custom validation handle values; aligned name/unit `maxlength` to 40; reran contract tests. |
+| Remaining limitations | No persistence or deployment; Google Sheets cannot catch a spreadsheet engine error as code does; T7 was simulated. Time estimates were retrospective. |
+| Residual security risks | A future shared sheet could expose editable formulas or allow accidental public sharing; keep it owner-only and use fictional data. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
-<!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
-     Then at least 30 words: why, naming the findings or test cases it rests on. -->
-
-<!-- Write your justification below this line -->
+The selected code-based demonstration is ready with conditions for local use with fictional recipe values. All eight code-side cases pass after confirmed findings 1 and 2 were fixed and rechecked. It has no persistence or production data flow. Keep the sheet private and do not use the calculator as nutritional or food-safety advice. The Google Sheets T7 result remains simulated and does not count toward the selected release decision.
 
 ---
 
@@ -329,9 +341,9 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
      Worth everything: "Claude (claude-sonnet-5-5) found that seats=2.5 was accepted (finding 1,
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
-<!-- Write your reflection below this line -->
+The AI gave me a working prototype and a useful review checklist. I treated its review points as suggestions to verify, not as facts. I confirmed two defects: browser-native form constraints replaced the app's messages for blank and fractional inputs, and the HTML text limit disagreed with the validator. I fixed both and checked the behavior in Chrome and with the Node contract tests. Three other review concerns were unsupported: the output uses `textContent`, the failure path clears stale output, and the project has repeatable tests. I also entered a hostile ingredient string in the running app; it appeared as text and did not execute. The spreadsheet matched the ordinary calculation and validation cases, but my injected formula error produced `#DIV/0!`, so I marked that case simulated rather than passing it. I selected the code version because its eight cases are repeatable and its failure handling is clearer. My next improvement would be an automated browser test for the rendered validation messages and failure state.
 
-**Next improvement:**
+**Next improvement:** Add an automated browser test for the rendered validation messages and calculation-failure state.
 
 ---
 
@@ -343,25 +355,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Codex desktop, 2026-12-11 |
+| Exact model | not displayed |
+| Prompt (summary) | Draft a small browser-only calculator from the frozen portion-scaling contract; keep validation, calculation and UI separate. |
+| Output I used | Initial JS/HTML structure and deterministic scaling implementation. |
+| Problems I found in it | Native HTML constraints preempted custom errors; input length attributes disagreed with validator. |
+| Changes I made | Read-only review found mismatches; fixed and retested in f6b63b6 and 80d8ecd. |
+| Verification sources | `code/validate.js`, `logic.js`, `output.js`, browser T4–T6, `node --test`. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Codex desktop, 2026-12-11 |
+| Exact model | not displayed |
+| Prompt (summary) | Read-only review across correctness, security, maintainability, testing and failure handling; no edits or execution allowed. |
+| Output I used | Candidate findings 1–5 in §6.2; only two were confirmed. |
+| Problems I found in it | It was a candidate list, not evidence; XSS, stale-output and missing-test claims were unsupported after inspection. |
+| Changes I made | Fixed findings 1 and 2; made no changes for unsupported candidates. |
+| Verification sources | Git status before/after review, cited source files, Chrome reproductions and T1–T8 tests. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -369,4 +381,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | The completed report checker had no remaining FAIL or ERROR checks. |

@@ -13,7 +13,7 @@
 | Stack (language, framework, test runner) | JavaScript ES modules, browser app, Node.js built-in test runner |
 | Test command | `node --test` |
 | My GitHub username | `Arseen04` |
-| My reviewer's GitHub username (reviews my PR) | Arseen04 was supplied, but this is my own account and cannot be an independent classmate reviewer |
+| My reviewer's GitHub username (reviews my PR) | Not arranged; Arseen04 is my own account, so it cannot be an independent classmate reviewer |
 | The classmate whose PR I review (GitHub username) | Not supplied; no classmate PR URL provided |
 | AI chat for Parts 7–8 (tool) | Codex chat |
 | Its exact model (with its version, or `not displayed`) | not displayed |
@@ -96,8 +96,8 @@ Both commits reference the real GitHub issues #13 and #14.
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| `src/availability.js` | Changed only the `too_long` message to include the entered duration, the 120-minute limit and a next step. | #13 |
-| `tests/availability.test.js` | Added C1–C7 checks; C3 asserts code and message details. This file exists on the feature branch, not the unmerged target branch. | #14 |
+| `app/src/availability.js` | Changed only the `too_long` message to include the entered duration, the 120-minute limit and a next step. | #13 |
+| `app/tests/availability.test.js` | Added C1–C7 checks; C3 asserts code and message details. This file exists on the feature branch, not the unmerged target branch. | #14 |
 
 ### 4.4 The message, before and after
 
@@ -182,7 +182,7 @@ This PR is awaiting an independent classmate review. Do not merge until review q
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | Arseen04 was named, but it is my own account, so this is not an independent review |
+| Reviewer (GitHub username) | Not arranged; Arseen04 is my account, not an independent classmate reviewer |
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
@@ -306,7 +306,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | Branch | `fix/duration-feedback` from `week-13` |
 | Commit IDs | Baseline `57a8e4c`; feature commits `5349102` (#13), `464e51e` (#14) |
 | Pull request | #15: https://github.com/Arseen04/se-practice/pull/15, open into `week-13` |
-| Reviewer | Arseen04 supplied, but not eligible as independent reviewer (same account as author) |
+| Reviewer | None; Arseen04 is the author's account and is not an independent reviewer |
 | Test result | Baseline: zero tests present; feature branch: 7 passed, 0 failed; C1–C7 reason codes unchanged |
 | Final merge status | NO MERGE; independent review and evidence gates remain unmet |
 

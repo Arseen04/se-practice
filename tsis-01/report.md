@@ -1,6 +1,6 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:** Arseen (account author name; confirm preferred public name)
+**Name:** A.S. (public initials; official report name not confirmed)
 **Group:** Not provided yet
 **Date:** 2026-12-11
 
@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Codex desktop, plan status not verified |
+| Vibe-coding platform and plan (`free` and its name) | Codex desktop assistant; no paid token purchase requested; account plan not verified |
 | Assistant (tool) | Codex desktop assistant |
 | Exact model (with its version, or `not displayed`) | GPT-6 (session model label) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Planned: static HTML, CSS and JavaScript |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
-| Hosting (InfinityFree, the subdomain) | Pending account/subdomain access |
+| Hosting (InfinityFree, the subdomain) | Pending; account and subdomain not created |
 
 ---
 
@@ -103,11 +103,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | pending | None | Baseline, requirements, stories, backlog, content classification and risks drafted; owner confirmation remains required. |
-| CP2 Design | CSS geometric motif | `site/styles.css` | Original CSS; no third-party assets. | |
-| CP3 Prototype | 2026-12-11 | pending | None | First static AI output will be committed unchanged; owner review and first-output hash will be added after commit. |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-11 | 1d2af93 | None | Scope, functional/non-functional requirements, stories, backlog, content classes and risks. |
+| CP2 Design | 2026-12-11 | 12c59a2 | None | Sitemap, desktop and mobile wireframes, editable sequence/class diagrams, architecture and trade-offs. |
+| CP3 Prototype | 2026-12-11 | a52a8e3 | None | First static AI output preserved with the prompt and hashes; owner-approved initials and KBTU status only. |
+| CP4 Quality | 2026-12-11 | pending | Review requested on requirements, security, accessibility and maintainability. | Local review fixes and source/browser checks recorded; no classmate test or language-owner review. |
+| CP5 Launch | pending | pending | Account signup handoff remains at password entry. | Not reached: no account, public deployment, release tag, deployed checks or reflection. |
 
 ---
 
@@ -124,7 +124,7 @@ language version exists (`n/a` for an image without text).
 | About and learning-project description | yes | yes | yes | Assistant drafted for owner; owner review pending | Original copy; no external licence |
 | Navigation, section labels and privacy note | yes | yes | yes | Assistant drafted for owner | Original copy; no external licence |
 | CSS abstract geometry | n/a | n/a | n/a | Assistant-created for site owner | Original CSS; no external image or font |
-| Direct contact method | n/a | n/a | n/a | No contact item included until owner selects one | No external item used |
+| GitHub profile link | n/a | n/a | n/a | Owner-approved public contact | GitHub public profile; link opened with `noopener noreferrer` |
 
 ### 3.2 Personal details
 
@@ -136,8 +136,8 @@ language version exists (`n/a` for an image without text).
 | Initials A.S. | public | Owner selected initials for this site. |
 | KBTU student status | public | Owner confirmed this status for publication. |
 | Portfolio source and design | public | This assignment is intended to publish the source. |
-| Direct contact details | omitted | No email, phone, or account link has been approved for publication. |
 | Student ID, home address, phone, grades, documents | omitted | High sensitivity and outside scope. |
+| GitHub profile | public | Owner approved the profile as the site’s contact method. |
 | Other people’s names, images or information | omitted | No permission obtained; none included. |
 
 ### 3.3 Privacy and ethical risks
@@ -152,7 +152,7 @@ language version exists (`n/a` for an image without text).
 
 ### 3.4 Contact method
 
-A direct contact method is not included because the owner has not approved an email address, account link, or form. The site explains that a method can be added after the owner chooses one. This avoids exposing extra identity details or collecting visitor data; the contact requirement remains incomplete.
+The owner approved the public GitHub profile as the contact method. The site links to that account in a new tab with `noopener noreferrer`. No email, phone, or visitor form is collected, so no additional contact data is exposed.
 
 ---
 
@@ -161,8 +161,12 @@ A direct contact method is not included because the owner has not approved an em
 ### 4.1 Sitemap and wireframes
 
 ```text
-Home: introduction → about → selected learning work → contact/privacy → footer.
-Primary path: keyboard/skip navigation or section anchors. Language controls are always in the header; all three choices keep the same fragment.
+Home
+  → About: A.S. and confirmed KBTU status
+  → Work: this small trilingual web project
+  → Contact: owner-approved GitHub profile and privacy note
+Header: section navigation, kk/ru/en switch
+Footer: return to home
 ```
 
 | Wireframe | File in `design/` |
@@ -202,7 +206,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| None external | Not applicable; all HTML, CSS, and JavaScript are original. | Not applicable |
+| GitHub profile link | Contact section of `site/index.html` | Owner-approved public profile link; no third-party code or media reused |
 
 ---
 
@@ -210,12 +214,12 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** `0ea93b4` (first-output files SHA-256: `index.html` c8b1912dcbee478a124bac17b232c606fdd782f9ae3a0b0faca7084f523a9b9b; `styles.css` 896f07909ad1352041bb36e455e05c6872fdca1df449373a3c472fc5568669b0; `content.js` ac97ea5bf7011e6ad112760c60f7a1c71c06ae18d7c6ffbfe7e05101ebfea84c; `app.js` f4f6bac00a36592039f143c9a8c5e077b3b401f2dac14a2b26ed7a85c1477f1d).
+**First usable output, committed unchanged:** `a52a8e3` (the first usable source was committed unchanged before later review fixes; file SHA-256 at that commit: `index.html` 9d2e6aca7738cef9b2f8bef452489f4167709eb2a62e5b754a9d48a0ea559746; `styles.css` 896f07909ad1352041bb36e455e05c6872fdca1df449373a3c472fc5568669b0; `content.js` 77ca67a697517503fdbdde55fd1fb8ee2eed76b08981b211f692644f8a34ad8e; `app.js` f4f6bac00a36592039f143c9a8c5e077b3b401f2dac14a2b26ed7a85c1477f1d).
 
-The exact initial prompt:
+A separate vibe-coding platform prompt was not used. The source was generated in this Codex conversation from the user’s request and the attached handout/README. The following is a **reconstructed summary, not a verbatim prompt**, so the course requirement for an exact initial prompt remains unmet:
 
 ```text
-Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
+Create a static, trilingual, responsive personal learning portfolio from the TSIS brief. Use semantic HTML, CSS and vanilla JavaScript; keep translations in a content module, preserve section navigation when switching language, and exclude unapproved personal details.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -225,9 +229,9 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | Inspected all four first-output source files and removed the unused validation copy entry from the final content dictionary; no unused package/runtime code was found. |
+| Unused code | Reviewed the first-output source files; no unused package or runtime code was found. The only packages are none; the final static site needs no install step. |
 | Placeholder text | Checked HTML and dictionaries for sample filler; no Lorem ipsum or named demo profile remains. |
-| Fabricated claims | Replaced the tentative full name with A.S., added the owner-confirmed KBTU student status, removed city coordinates and changed “published project” wording to avoid claiming a launch. Translation review remains pending. |
+| Fabricated claims | Inspected copy and assets for unsupported claims. No awards or third-party facts are claimed. A fallback contact sentence was reconciled with the approved GitHub link after the owner selected it. Translation review remains pending. |
 | Exposed secrets | Searched the site source for credentials and key-like patterns; none found. |
 | Unnecessary packages | No packages or external libraries are used. |
 
@@ -237,28 +241,28 @@ looked.
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
+### 6.1 Essential elements in every language
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| About navigation | navigation | Өзім туралы | Обо мне | About |
+| Work navigation | navigation | Жұмыстар | Работы | Work |
+| Mobile menu | button | Мәзір | Меню | Menu |
+| Work call to action | button | Жұмыстарды көру | Посмотреть работы | See what I’m making |
+| Unsupported-language fallback | validation | Бұл тіл қолжетімсіз. Ағылшын тілі таңдалды. | Этот язык недоступен. Выбран английский. | This language is unavailable. English is selected. |
+| Page title metadata | metadata | A.S. — үйреніп, бөлісіп жүрмін | A.S. — учусь и делюсь процессом | A.S. — learning in public |
+| Hero content | content | Қызығушылықты көрсетейік. | Любопытство, на виду. | Curiosity, made visible. |
+| KBTU status | content | Мен KBTU студентімін. | Я учусь в KBTU. | I’m a KBTU student. |
+| Privacy note | content | Сайт браузерде тек таңдалған тілді сақтайды. | Сайт хранит в браузере только выбранный язык. | This site stores only your language preference in your browser. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Drafted by GPT-6; not yet reviewed by the owner. Owner review remains a launch blocker. |
+| How the switch keeps the visitor on the same page | JavaScript updates text/metadata and keeps the current URL fragment; verified locally in Chrome at `#contact` while switching to Russian. |
+| `lang` attribute per language | `kk`, `ru`, `en`; the script updates the root `lang` value on selection. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 source and Kazakh Cyrillic rendered locally; deployed check pending because no hosting URL exists. |
 
 ---
 
@@ -266,48 +270,67 @@ first four each at least once. Use the columns of your three languages.
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
+Every acceptance criterion from §2.3. Results reflect local source/browser checks; public deployment and a classmate test remain pending.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, NFR-03 | T-14, T-16 | PASS |
+| AC-02 | FR-02 | T-01 | PASS |
+| AC-03 | FR-03, FR-08 | T-02, T-10 | PASS |
+| AC-04 | FR-04 | T-02 | PASS |
+| AC-05 | FR-05 | T-16 | PASS |
+| AC-06 | FR-06, FR-07 | T-04, T-17 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
-
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Open the local page; activate the mobile menu and About link. | About section is reached and menu closes. | `#about`; `aria-expanded=false`; menu hidden. | PASS | Chrome, local HTTP, 320px |
+| T-02 | language switching | At `#contact`, switch to Russian; repeat in other languages. | Text, metadata and `lang` change; current section remains. | Russian text/title and `lang=ru`; `#contact` retained. | PASS | Chrome, local HTTP |
+| T-03 | responsive layout | Check document width at 320, 390 and 1280px in kk/ru/en. | `scrollWidth` equals viewport width. | All nine combinations had no horizontal overflow after fixing translated headings. | PASS | Chrome, viewport override |
+| T-04 | links | Inspect internal targets and approved external contact link. | All fragment targets exist; GitHub link is safe. | 8 fragment targets exist; approved link uses `noopener noreferrer`. | PASS | Python source check |
+| T-05 | forms | Check for form, input, textarea or select controls. | None; contact uses approved profile link. | No data-entry controls exist. | PASS | Python source check |
+| T-06 | accessibility | Check landmarks, skip link, focus, reduced motion and image alternatives. | Required source features exist; decorative art is hidden. | Landmarks, skip link, focus and reduced-motion rules found; no images used. | PASS | Python source check; no axe run |
+| T-07 | browser compatibility | Parse scripts and load site in a browser. | No syntax/runtime errors in available browser. | `node --check` passes; Chrome console had no errors. | PASS | Node 24; Chrome |
+| T-08 | error handling | Open unsupported language query and malformed URL fragment. | English fallback/message and safe home fallback. | Fallback message rendered; malformed fragment became `#home`; no console errors. | PASS | Chrome, local HTTP |
+| T-09 | deployed-site | Request the public HTTPS site. | Public InfinityFree URL responds. | No account/subdomain/URL is configured yet. | FAIL | Not deployed |
+| T-10 | language switching | Compare dictionary keys across kk/ru/en. | Identical essential key sets. | 42 keys in each dictionary; all match. | PASS | `python3 tests/test_site.py` |
+| T-11 | accessibility | Inspect all image elements and decorative geometry. | Every image has alt; CSS-only art is decorative. | Zero image elements; CSS art is `aria-hidden`. | PASS | Python/HTML source check |
+| T-12 | performance | Inspect required runtime assets. | No remote scripts, fonts or images required. | All assets local; no remote runtime dependency found. | PASS | Python source check |
+| T-13 | privacy | Scan site for student-ID and Kazakhstan-phone patterns. | No prohibited identifier/contact data. | No matching pattern found in site files. | PASS | Python source check |
+| T-14 | metadata | Switch language and inspect title/description/`lang`; inspect UTF-8. | Correct localized metadata and language declaration. | Browser changed title and `lang`; HTML declares UTF-8. | PASS | Chrome; source check |
+| T-15 | error handling | Load styles, content, app and favicon assets. | Every referenced local asset responds. | HTML, CSS, JS and SVG favicon loaded; no browser errors. | PASS | Chrome, local HTTP |
+| T-16 | navigation | Inspect the work section in each locale. | Learning project description exists in all languages. | `projectText` exists in kk/ru/en dictionaries and rendered in the browser. | PASS | Python source check; Chrome |
+| T-17 | links | Inspect contact destination and new-tab security attributes. | Owner-approved GitHub profile, protected new tab. | Correct URL with `target=_blank`, `noopener noreferrer`. | PASS | Python source check |
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| `python3 tests/test_site.py` | 17 source-level checks across all nine required categories | 16 PASS, 1 FAIL: public deployment unavailable. Raw output follows. |
+| Node.js `node --check` | JavaScript syntax in app.js and content.js | Both parsed successfully; no syntax errors. |
+| Chrome DevTools console | Runtime and asset errors in the local preview | No console errors after the favicon and language fixes. |
+| Lighthouse, W3C validator, axe | Performance, markup and accessibility checks | Not run; no public deployment or those tools available in this session. No score/conformance claim. |
 
 ```text
-Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
+PASS | navigation | Section anchors resolve | 8 fragment links; all targets exist
+PASS | language switching | Language controls and hash retention exist | kk/ru/en controls, current fragment retention, and html lang update found
+PASS | responsive layout | Mobile and tablet breakpoints exist | 600px and 800px media queries found; source-level check only
+PASS | links | Internal links resolve and approved external link is protected | internal links resolve; 1 owner-approved GitHub link(s), rel protected
+PASS | forms | No form or user-input controls are exposed | no form/input controls by design; contact uses an owner-approved public profile
+PASS | accessibility | Landmarks, skip link, focus, reduced motion, alt review | landmarks/skip/focus/reduced-motion present; 0 images missing alt (zero images expected)
+PASS | browser compatibility | JavaScript parses in Node | node --check app.js and content.js: no syntax errors
+PASS | error handling | Storage and invalid-language fallbacks are guarded | localStorage try/catch, unavailable-language message, and safe malformed-fragment handling found
+FAIL | deployed-site | Public HTTPS deployment responds | FAIL: no InfinityFree account, subdomain, or public URL exists yet
+PASS | language switching | All locale dictionaries contain the same keys | locale keys: en=42, ru=42, kk=42
+PASS | accessibility | Every document image has an alt attribute | no img elements are used; CSS shapes are decorative
+PASS | performance | No remote scripts, styles, fonts, or images | all runtime assets are local; no remote font/image/script URL found
+PASS | privacy | No student ID or Kazakhstan phone pattern in site source | no matching student-ID or phone pattern found
+PASS | metadata | UTF-8, language declaration and metadata updates exist | UTF-8 and en default in HTML; title, description, and lang updated by app.js
+PASS | links | Stylesheet and script references resolve | styles.css, content.js, app.js, and favicon.svg exist
+PASS | navigation | Learning project description exists in every locale | projectText entry is present in all three dictionaries
+PASS | links | Approved contact opens safely | GitHub profile URL is owner-approved and uses target=_blank with noopener noreferrer
+SUMMARY: 16 PASS, 1 FAIL, 17 total
 ```
 
 ### 7.4 Manual user test
@@ -318,16 +341,18 @@ With at least one other person. Their role, not their name.
 | --- | --- | --- | --- |
 | | | | |
 
+No other person participated in this session. A classmate must complete this test before manual user testing can be claimed.
+
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending | No hosted URL yet; do not claim HTTPS verification. |
+| Input validation | Limited | No form or visitor input exists; invalid language query falls back safely. |
+| Secret handling | PASS | No credentials are in source; local source scan and course checker will be run. |
+| Authentication (`none`, or the threat model) | none | Public portfolio has no private content or login. |
+| Graceful failure | PASS locally | Unsupported language and malformed fragment fall back; storage exceptions are caught. |
+| Backup of source files | PASS | Source, design and tests are tracked in the Git branch. |
 
 ---
 
@@ -339,18 +364,17 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The ZIP README and handout were extracted into `tsis-01/README.md`; FR/NFR, stories and AC are in §2. |
+| Repository map | Main-based branch `tsis-01`; static site under `site/`, UML and wireframes under `design/`, checks under `tests/`. |
+| Constraints | Owner approved initials A.S., KBTU student status and public GitHub contact; no student ID, address, phone, grades, credentials, third-party assets, paid host or paid tokens. |
+| Relevant files | `site/index.html`, `content.js`, `app.js`, `styles.css`, `README.md`, `AGENTS.md`; report sections 2–7. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The exact review prompt sent to the reviewing agent:
 
 ```text
-Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
+Perform the assignment-required agentic code review of `/private/tmp/tsis01-worktree/tsis-01/site/` against requirements FR-01–FR-08, AC-01–AC-06, privacy/security, accessibility, and maintainability. Read `site/README.md`, `site/AGENTS.md`, and `report.md` sections 2–6. Review only; do not edit files. Return a concise but complete review prompt (the one you received may be summarized? please give exact task text), findings with severity and file/line evidence, any false positives, and at least five concrete suggestions suitable for accepted/corrected/rejected decisions. Explicitly note limits: no public URL and no user test. Preserve truthful claims; do not invent tests or findings.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -359,11 +383,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Translate the decorative “NOTES FROM HERE” label. | accepted | It was visible English on kk/ru pages. | `site/index.html` now binds `artFootNote`; `site/content.js` has 42 keys per locale. |
+| 2 | Use safe ID lookup and guard malformed URL fragments. | accepted | `querySelector(location.hash)` could throw on a malformed fragment. | `site/app.js` now uses `getElementById` and catches `decodeURIComponent`; Chrome fallback reached `#home`. |
+| 3 | Add a small original favicon. | accepted | The local preview requested a missing favicon and received 404. | `site/favicon.svg` linked from the head; final local asset load had no console errors. |
+| 4 | Fix long translated headings that overflow narrow screens. | corrected | Reviewer identified the problem; I added language-specific type sizes and checked 320/390/1280px in all three languages. | `site/styles.css`; nine viewport/language combinations had matching scroll and viewport widths. |
+| 5 | Add a backend contact form. | rejected | The owner approved a public GitHub contact link; collecting visitor messages adds a backend and data handling not needed for this site. | `site/index.html` links to the approved profile; the site contains no form/input controls. |
 
 ---
 
@@ -373,12 +397,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | Not launched; account signup is awaiting owner completion of password and Terms steps. |
+| Final commit | Pending CP5. |
+| Release tag | Pending; `tsis-01-release` will be created only after hosted checks. |
+| Launch date | Not launched. |
+| Hosting limitations | No InfinityFree account or subdomain has been created. |
+| Known limitations | Public deployment and deployed checks, classmate test, owner translation review and reflection are pending. |
 
 ### 9.2 Checks on the deployed site
 
@@ -386,11 +410,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | FAIL | No public URL yet; local kk/ru/en switching was observed. |
+| Every navigation path | FAIL | No public deployment; local anchor paths were checked. |
+| Every asset (images, fonts, styles) | FAIL | No public deployment; local assets loaded successfully. |
+| Every form | FAIL | No public deployment; no form exists by design. |
+| Mobile layout | FAIL | No public deployment; local viewport checks passed at 320/390px. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -398,7 +422,14 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | No deployed desktop or mobile screenshot exists. |
+| E2 | No deployed language screenshots exist. |
+| A1 | Six complete verbatim phase exchanges have not been captured; no exchanges are invented. |
+| L1 | The account plan/free token status is not verified. |
+| L4 | CP5 has not happened; there is no final checkpoint commit. |
+| L11 | No other person participated in the required user test. |
+| L14 | No public HTTPS URL or final release commit exists. |
+| L15 | The reflection must be written by the student after launch, without assistant authorship. |
 
 ---
 
@@ -412,3 +443,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+The owner must write the 400–600-word reflection in their own words after deployment, translation review and classmate testing. I have left this section unwritten, as the brief requires a student-authored reflection.

@@ -2,11 +2,17 @@
   const copy = window.PORTFOLIO_COPY;
   const allowed = ['kk', 'ru', 'en'];
   const normalizeHash = () => {
-    const candidate = (location.hash || '#home').split(/[?&]/, 1)[0];
-    return document.querySelector(candidate) ? candidate : '#home';
+    const raw = (location.hash || '#home').slice(1).split(/[?&]/, 1)[0];
+    try {
+      const id = decodeURIComponent(raw);
+      return document.getElementById(id) ? `#${id}` : '#home';
+    } catch {
+      return '#home';
+    }
   };
   const languageFromUrl = new URLSearchParams(location.search).get('lang');
   let language = allowed.includes(languageFromUrl) ? languageFromUrl : 'en';
+  const invalidLanguage = Boolean(languageFromUrl && !allowed.includes(languageFromUrl));
   try {
     if (!languageFromUrl) {
       const saved = localStorage.getItem('portfolio-language');
@@ -33,6 +39,8 @@
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
+    const feedback = document.querySelector('#language-feedback');
+    feedback.textContent = invalidLanguage && language === 'en' ? strings.validationRequired : '';
     const menu = document.querySelector('.menu-toggle');
     menu.setAttribute('aria-expanded', 'false');
     document.querySelector('.primary-nav').classList.remove('is-open');
@@ -57,7 +65,8 @@
     }
   });
   window.addEventListener('hashchange', () => {
-    if (!document.querySelector(location.hash)) history.replaceState(null, '', `#home`);
+    const safeHash = normalizeHash();
+    if (location.hash !== safeHash) history.replaceState(null, '', safeHash);
   });
   applyLanguage(language);
 })();

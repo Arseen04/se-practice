@@ -169,3 +169,18 @@ h3 { margin-bottom: .7rem; font: 500 clamp(1.8rem, 3vw, 2.7rem)/1.1 var(--serif)
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Longer translated headings need a slightly tighter scale than English. */
+@media (min-width: 601px) {
+  html[lang="kk"] .hero h1,
+  html[lang="ru"] .hero h1 { font-size: clamp(3.8rem, 6.2vw, 6.5rem); }
+}
+@media (max-width: 600px) {
+  html[lang="kk"] .hero h1 { font-size: clamp(2.45rem, 10.2vw, 3.7rem); }
+  html[lang="ru"] .hero h1 { font-size: clamp(2.7rem, 12.2vw, 4rem); }
+}
+@media (max-width: 600px) {
+  html[lang="ru"] .contact-panel h2 { font-size: clamp(2.5rem, 12vw, 3.6rem); }
+}

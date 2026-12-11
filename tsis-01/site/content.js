@@ -6,7 +6,7 @@ window.PORTFOLIO_COPY = {
     navAbout: 'About', navWork: 'Work', navContact: 'Contact', heroKicker: "A STUDENT'S OPEN NOTEBOOK",
     heroTitle: 'Curiosity,<br>made <em>visible.</em>', heroIntro: 'A small corner of the internet for the things I’m learning, making, and still figuring out.',
     heroCta: 'See what I’m making', heroIndex: 'PERSONAL SITE · 2026', artNoteTop: 'IDEAS IN PROGRESS', artNoteBottom: 'LEARN · MAKE · REPEAT',
-    scrollNote: 'SCROLL TO EXPLORE', aboutLabel: 'A LITTLE ABOUT ME',
+    scrollNote: 'SCROLL TO EXPLORE', artFootNote: 'NOTES FROM HERE', aboutLabel: 'A LITTLE ABOUT ME',
     aboutTitle: 'Learning is more interesting when you can <em>share the process.</em>',
     aboutText: 'I’m a KBTU student building a home for learning notes and small experiments. This page is a work in progress, just like the skills behind it.',
     principleOne: 'Stay curious', principleTwo: 'Make things useful', principleThree: 'Keep learning out loud',
@@ -14,8 +14,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'PERSONAL · WEB', projectTitle: 'A multilingual portfolio',
     projectText: 'This portfolio is a small learning project: one responsive layout, three languages, and a little room to grow.',
     workNote: 'More notes can find their way here as I make them.', contactLabel: 'SAY HELLO', contactKicker: 'OPEN TO A GOOD CONVERSATION',
-    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'I will add a public contact method here after choosing one I’m comfortable sharing.',
-    contactCta: 'Contact method to be selected', privacyText: 'This site stores only your language preference in your browser; it collects no personal information and uses no tracking cookies.',
+    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'For an easy direct contact, use my public GitHub profile.',
+    contactCta: 'Find me on GitHub', privacyText: 'This site stores only your language preference in your browser; it collects no personal information and uses no tracking cookies.',
     footerCopy: 'Made with care, and still learning.', backTop: 'BACK TO TOP ↑', validationRequired: 'This language is unavailable. English is selected.'
   },
   ru: {
@@ -24,7 +24,7 @@ window.PORTFOLIO_COPY = {
     navAbout: 'Обо мне', navWork: 'Работы', navContact: 'Контакт', heroKicker: 'ОТКРЫТЫЕ ЗАМЕТКИ СТУДЕНТА',
     heroTitle: 'Любопытство,<br>на <em>виду.</em>', heroIntro: 'Небольшое место в интернете для того, чему я учусь, что создаю и в чём ещё разбираюсь.',
     heroCta: 'Посмотреть работы', heroIndex: 'ЛИЧНЫЙ САЙТ · 2026', artNoteTop: 'ИДЕИ В РАБОТЕ', artNoteBottom: 'УЧИСЬ · СОЗДАВАЙ · ПОВТОРЯЙ',
-    scrollNote: 'ПРОКРУТИТЕ ВНИЗ', aboutLabel: 'НЕМНОГО ОБО МНЕ',
+    scrollNote: 'ПРОКРУТИТЕ ВНИЗ', artFootNote: 'ЗАМЕТКИ О МОЁМ ОБУЧЕНИИ', aboutLabel: 'НЕМНОГО ОБО МНЕ',
     aboutTitle: 'Учиться интереснее, когда можно <em>делиться процессом.</em>',
     aboutText: 'Я учусь в KBTU и создаю эту страницу для учебных заметок и небольших экспериментов. Она развивается — как и навыки, которые за ней стоят.',
     principleOne: 'Сохранять интерес', principleTwo: 'Создавать полезное', principleThree: 'Делиться тем, чему учусь',
@@ -32,8 +32,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'ЛИЧНОЕ · ВЕБ', projectTitle: 'Многоязычное портфолио',
     projectText: 'Это небольшая учебная работа: адаптивная вёрстка, три языка и место для будущих проектов.',
     workNote: 'Здесь появятся новые заметки, когда я буду их создавать.', contactLabel: 'БУДУ РАД ОБЩЕНИЮ', contactKicker: 'ОТКРЫТ К ИНТЕРЕСНОМУ РАЗГОВОРУ',
-    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Я добавлю способ связи, когда выберу тот, которым готов поделиться.',
-    contactCta: 'Способ связи будет выбран', privacyText: 'Сайт хранит в браузере только выбранный язык; он не собирает личные данные и не использует отслеживающие cookie.',
+    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Со мной можно связаться через мой открытый профиль GitHub.',
+    contactCta: 'Найти меня на GitHub', privacyText: 'Сайт хранит в браузере только выбранный язык; он не собирает личные данные и не использует отслеживающие cookie.',
     footerCopy: 'Сделано внимательно. Учёба продолжается.', backTop: 'НАВЕРХ ↑', validationRequired: 'Этот язык недоступен. Выбран английский.'
   },
   kk: {
@@ -42,7 +42,7 @@ window.PORTFOLIO_COPY = {
     navAbout: 'Өзім туралы', navWork: 'Жұмыстар', navContact: 'Байланыс', heroKicker: 'СТУДЕНТТІҢ АШЫҚ ЖАЗБАЛАРЫ',
     heroTitle: 'Қызығушылықты<br><em>көрсетейік.</em>', heroIntro: 'Үйреніп жүргенім, жасап көргенім және әлі де зерттеп жүргенім туралы шағын интернет-бұрыш.',
     heroCta: 'Жұмыстарды көру', heroIndex: 'ЖЕКЕ САЙТ · 2026', artNoteTop: 'ИДЕЯЛАРДЫҢ ЖҰМЫС ҮСТІНДЕГІ КЕЗІ', artNoteBottom: 'ҮЙРЕН · ЖАСА · ҚАЙТАЛА',
-    scrollNote: 'ТӨМЕН ЖЫЛЖЫТЫҢЫЗ', aboutLabel: 'ӨЗІМ ТУРАЛЫ ҚЫСҚАША',
+    scrollNote: 'ТӨМЕН ЖЫЛЖЫТЫҢЫЗ', artFootNote: 'ОСЫНДАҒЫ ЖАЗБАЛАР', aboutLabel: 'ӨЗІМ ТУРАЛЫ ҚЫСҚАША',
     aboutTitle: 'Үйрену барысын <em>бөліскенде</em> қызығырақ болады.',
     aboutText: 'Мен KBTU студентімін. Бұл бетті оқу жазбалары мен шағын тәжірибелерге арнап жасап жүрмін. Оның өзі де, осы жобаны жасауға қажет дағдылар да әлі дамып келеді.',
     principleOne: 'Қызығушылықты сақтау', principleTwo: 'Пайдалы дүние жасау', principleThree: 'Үйренгеніңмен бөлісу',
@@ -50,8 +50,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'ЖЕКЕ · ВЕБ', projectTitle: 'Үш тілдегі портфолио',
     projectText: 'Бұл — шағын оқу жобасы: экранға бейімделетін дизайн, үш тіл және жаңа жұмыстарға арналған орын.',
     workNote: 'Жаңа жазбалар дайын болған сайын осында қосамын.', contactLabel: 'СӘЛЕМ АЙТЫҢЫЗ', contactKicker: 'ЖАҚСЫ ӘҢГІМЕГЕ ӘРҚАШАН ДАЙЫНМЫН',
-    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Өзіммен бөлісуге ыңғайлы байланыс тәсілін таңдаған соң, осында қосамын.',
-    contactCta: 'Байланыс тәсілі таңдалады', privacyText: 'Сайт браузерде тек таңдалған тілді сақтайды; жеке деректерді жинамайды және бақылау cookie файлдарын қолданбайды.',
+    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Маған GitHub-тағы ашық профилім арқылы жазуға болады.',
+    contactCta: 'GitHub-та табу', privacyText: 'Сайт браузерде тек таңдалған тілді сақтайды; жеке деректерді жинамайды және бақылау cookie файлдарын қолданбайды.',
     footerCopy: 'Ықыласпен жасалды. Үйрену жалғасуда.', backTop: 'ЖОҒАРЫҒА ↑', validationRequired: 'Бұл тіл қолжетімсіз. Ағылшын тілі таңдалды.'
   }
 };

@@ -1,36 +1,31 @@
 # AI Usage Disclosure — Week 12
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+Required by the course academic policy (Generative AI use level **D — AI-integrated**). The student remains responsible for the accuracy and integrity of the submission.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Codex | not displayed | drafted the code-based checker; recorded the deck implementation prompt and an implementation summary in §4.3 during this session | `app/index.html`, `app/styles.css`, `app/src/validation.js`, `app/src/availability.js`, `app/src/main.js`, `app/package.json` |
-| None | n/a | no low-code project or builder AI used | none |
-| Codex | not displayed | answered the deck comparison prompt in this chat using the partial evidence disclosed in §9 | none — a chat |
+| Codex | model not displayed in the interface | Existing code-based checker implementation; current review and updates to the report, declaration, and low-code README | `app/index.html`, `app/styles.css`, `app/src/validation.js`, `app/src/availability.js`, `app/src/main.js`, `app/package.json`, `lab-report.md`, `submission.yml`, `AI_USAGE.md`, `lowcode/README.md` |
+| Codex in the Appsmith editor | model not displayed; Appsmith free workspace | Authored the Appsmith Custom Widget HTML/CSS/JavaScript, ran its in-preview T1–T8 runner, and exported the app | `lowcode/appsmith-export.json` |
+| Appsmith built-in AI | not used | none | none |
+| Codex | model not displayed in the interface | Answered the deck comparison prompt using the contract and observed code/Appsmith results; answer is in §9.2 | none — chat response |
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no
-<!-- Name anything you accepted without reading. -->
+**Every file changed by AI for Task 3 was reviewed before acceptance:** no. The code source paths were inspected during this task, but the browser UI could not be launched locally.
 
-**The contract and T1–T8's expected results were committed before either build:** yes
+**The contract and T1–T8 expected results were committed before either build:** yes.
 
-**No booking rule was changed to make one build pass:** yes
+**No booking rule was changed to make one build pass:** yes.
 
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes
+**No simulated, mocked, or hand-typed result is counted as a PASS in §6:** yes.
 
-**I tested only my own builds and my own account in §8:** yes
+**Only my own builds and my own account were tested in §8:** yes.
 
-**I labelled every claim in §9.3 after checking it myself:** yes
+**Every claim in §9.3 was labeled after checking it:** yes.
 
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** no
-<!-- If "yes": which one, the exact model, and for which section. -->
+**Another assistant was used:** no.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** no — the direct Node.js output was summarized in §6 rather than pasted verbatim
+**Every terminal output in the report is pasted unedited:** no. The direct Node.js output is recorded as a short summary; the Appsmith pass states were observed in its preview.
 
-**Anything I accepted from the AI without fully understanding it:**
-The responsive layout and availability implementation have not been checked in a browser. Review all code before submission.
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**AI changes not fully reviewed:** The code page's responsive behavior has not been visually checked in a browser. The Appsmith Custom Widget source uses React/ReactDOM from esm.sh; its SCA and portability outside Appsmith have not been established.
 
-Signed: Arsen Shakirov
-Date: 2026-12-06
+Signed: Arsen Shakirov  
+Date: 2026-12-11

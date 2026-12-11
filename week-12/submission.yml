@@ -30,7 +30,7 @@ project:
 
 counts:
   code_pass: 8
-  lowcode_pass: 0
+  lowcode_pass: 8
   lowcode_simulated: 0
   claims_checked: 3
 

@@ -106,7 +106,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | 1d2af93 | None | Scope, functional/non-functional requirements, stories, backlog, content classes and risks. |
 | CP2 Design | 2026-12-11 | 12c59a2 | None | Sitemap, desktop and mobile wireframes, editable sequence/class diagrams, architecture and trade-offs. |
 | CP3 Prototype | 2026-12-11 | a52a8e3 | None | First static AI output preserved with the prompt and hashes; owner-approved initials and KBTU status only. |
-| CP4 Quality | 2026-12-11 | pending | Review requested on requirements, security, accessibility and maintainability. | Local review fixes and source/browser checks recorded; no classmate test or language-owner review. |
+| CP4 Quality | 2026-12-11 | 1bc451d | Review requested on requirements, security, accessibility and maintainability. | Local review fixes and source/browser checks recorded; no classmate test or language-owner review. |
 | CP5 Launch | pending | pending | Account signup handoff remains at password entry. | Not reached: no account, public deployment, release tag, deployed checks or reflection. |
 
 ---

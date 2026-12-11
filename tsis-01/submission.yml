@@ -44,7 +44,7 @@ checker:                        # run before CP4 commit; re-run after any edits
   pass: 18
   fail: 8
   error: 0
-  commit: "a52a8e3"
+  commit: "1bc451d"
   known_fails: [E1, E2, A1, L1, L4, L11, L14, L15]
 
 review_findings:

@@ -8,11 +8,11 @@
 
 **Every line of the change and the test was read by me before I committed it:** no — Codex drafted the change; student review is still required.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** no — no pull request was created.
+**My pull request was approved by a classmate, never by me or by a second account of mine:** no — feature PR #15 is open and has no independent classmate review or approval.
 
 **My reviewer never pushed, merged or committed a suggestion in my repository:** yes — no reviewer was given access.
 
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** no — no classmate PR was available and no review comments were posted.
+**The review comments I wrote on my classmate's PR are my own, not an assistant's:** no — no classmate PR URL was provided and no review comments were posted.
 
 **I classified every AI finding in §8.2 after checking it myself:** no — Codex inspected the diff; student verification remains required.
 

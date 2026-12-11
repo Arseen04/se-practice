@@ -13,8 +13,8 @@
 | Stack (language, framework, test runner) | JavaScript ES modules, browser app, Node.js built-in test runner |
 | Test command | `node --test` |
 | My GitHub username | `Arseen04` |
-| My reviewer's GitHub username (reviews my PR) | Not arranged; classmate review is blocked |
-| The classmate whose PR I review (GitHub username) | Not arranged; no classmate PR URL provided |
+| My reviewer's GitHub username (reviews my PR) | Arseen04 was supplied, but this is my own account and cannot be an independent classmate reviewer |
+| The classmate whose PR I review (GitHub username) | Not supplied; no classmate PR URL provided |
 | AI chat for Parts 7–8 (tool) | Codex chat |
 | Its exact model (with its version, or `not displayed`) | not displayed |
 
@@ -85,7 +85,7 @@ Issues #13 and #14 were created, assigned, labeled and linked in the Issue #2 bo
 
 ### 4.2 Its commits
 
-These commits do not reference issue numbers because no GitHub issues could be created.
+Both commits reference the real GitHub issues #13 and #14.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
@@ -96,8 +96,8 @@ These commits do not reference issue numbers because no GitHub issues could be c
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| `src/availability.js` | Changed only the `too_long` message to include the entered duration, the 120-minute limit and a next step. | Issue #1 not created |
-| `tests/availability.test.js` | Added C1–C7 checks; C3 asserts code and message details. This file exists on the feature branch, not the unmerged target branch. | Issue #2 not created |
+| `src/availability.js` | Changed only the `too_long` message to include the entered duration, the 120-minute limit and a next step. | #13 |
+| `tests/availability.test.js` | Added C1–C7 checks; C3 asserts code and message details. This file exists on the feature branch, not the unmerged target branch. | #14 |
 
 ### 4.4 The message, before and after
 
@@ -182,14 +182,14 @@ This PR is awaiting an independent classmate review. Do not merge until review q
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | Not arranged; no classmate reviewer identified |
+| Reviewer (GitHub username) | Arseen04 was named, but it is my own account, so this is not an independent review |
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
 | 1 | No classmate review received. | PR #15 is open, but no classmate has reviewed it yet. | no |
 | 2 | No classmate review received. | The independent reviewer and comments are still pending. | no |
 
-**Decision:** no review; merge gate is NO MERGE.
+**Decision:** no independent review; merge gate is NO MERGE.
 
 No reviewer justification exists because no PR or review was posted.
 
@@ -267,7 +267,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | Sandbox | Repository-only, isolated feature branch, no network or credentials, writes limited to allowed files. |
 | Forbidden | Secrets, production access, deployment, dependencies/install, booking rule/data changes, direct merge to `main` or `week-13`. |
 | Must return | Branch, focused diff, unedited test logs, reviewable PR description. |
-| Human approval | A repository maintainer and independent human reviewer approve before merge. |
+| Human approval | The author and an independent classmate reviewer approve before merge. The author cannot approve their own change. |
 | Rollback | Close unmerged PR and discard isolated branch; do not reset shared history. |
 
 ### 9.3 The merge gate
@@ -287,11 +287,12 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | | |
 | --- | --- |
 | Merge commit (if merged) | None |
-| Blocker and next step (if NO MERGE) | No classmate reviewer or classmate PR URL is available; required screenshots are also missing. Arrange the two-way classmate review, capture the evidence, then reassess all five gates. |
+| Blocker and next step (if NO MERGE) | The supplied reviewer username Arseen04 is the author's account, and no classmate PR URL was supplied; required screenshots are also missing. Arrange the two-way classmate review, capture the evidence, then reassess all five gates. |
 
 `git log --oneline --graph -n 12` on local `week-13` (no merge performed):
 
 ```text
+* cc56bbb week-13: record feature PR and NO MERGE decision
 * c7ebdd7 week-13: record issues and refreshed feature diff
 * 027d978 week-13: record NO MERGE gates and checker findings
 * 0734090 week-13: record test evidence and honest merge gate
@@ -302,12 +303,14 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | | |
 | --- | --- |
 | Issue IDs | #13 (message) and #14 (regression test, Related to #13) |
-| Branch | `week-13` → local `fix/duration-feedback` |
+| Branch | `fix/duration-feedback` from `week-13` |
 | Commit IDs | Baseline `57a8e4c`; feature commits `5349102` (#13), `464e51e` (#14) |
 | Pull request | #15: https://github.com/Arseen04/se-practice/pull/15, open into `week-13` |
-| Reviewer | None arranged |
+| Reviewer | Arseen04 supplied, but not eligible as independent reviewer (same account as author) |
 | Test result | Baseline: zero tests present; feature branch: 7 passed, 0 failed; C1–C7 reason codes unchanged |
 | Final merge status | NO MERGE; independent review and evidence gates remain unmet |
+
+The separate submission PR is [#16](https://github.com/Arseen04/se-practice/pull/16), `week-13` → `main`, titled `Week 13 - Team Workflow`. It is open and must remain open for grading.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -319,9 +322,9 @@ The checker returned **12 PASS, 9 FAIL, 0 ERROR**. These are the 9 declared fail
 | E1 | Issues #13 and #14 exist, but the required issues screenshot was not captured. |
 | E2 | No browser screenshots of baseline and changed page were captured. |
 | E3 | No PR conversation exists to screenshot. |
-| L1 | Classmate reviewer and classmate PR are not available. |
+| L1 | An independent classmate reviewer and classmate PR are not available. |
 | L4 | Feature commits reference #13 and #14; checker currently cannot resolve the test path on the unmerged target branch. |
-| L7–L8 | Neither classmate review took place. |
+| L7–L8 | Neither independent classmate review took place. |
 | L11 | NO MERGE is recorded because issue and independent review gates remain unmet. |
 | L13 | Reflection left for the student to write in their own words. |
 

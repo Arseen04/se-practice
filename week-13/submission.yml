@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name:
+  student_id:
+  github: Arseen04
+
+assistant:
+  tool: Codex
+  model: not displayed
+
+project:
+  starting_point: week-12
+  baseline_commit: 57a8e4c
+  language: js
+
+workflow:
+  issues: [13, 14]
+  pull_request: 15
+  reviewer:
+  reviewed_pr:
+  decision: no-merge
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+
+checker:
+  pass: 12
+  fail: 9
+  error: 0
+  commit: 0d656b9
+  known_fails: [A1, E1, E2, E3, L1, L4, L7, L8, L13]
+
+review_findings:
+  - "C3: the too_long message names entered 121, the 120-minute limit, and a next step."
+  - "Baseline: node --test found no existing app tests, so the C1-C7 suite is new."
+  - "Gate: without an independent classmate approval, the correct decision is NO MERGE."
+
+honesty:
+  not_self_approved: no
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: no
+  ai_usage_disclosed: yes

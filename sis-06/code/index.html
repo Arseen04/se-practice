@@ -10,12 +10,12 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:
 #result,#error{min-height:1.5em;margin-top:20px;font-weight:700}#result{color:#1d603b}#error{color:#a32929}@media(max-width:520px){form{grid-template-columns:1fr}}
 </style></head>
 <body><main><h1>Pantry Portion Checker</h1><p>Scale one fictional recipe ingredient from its original serving count.</p>
-<form id="portion-form">
-<label>Ingredient name<input name="name" value="oats" maxlength="60" required></label>
-<label>Unit<input name="unit" value="cup" maxlength="60" required></label>
-<label>Original servings<input name="originalServings" type="number" min="1" max="20" step="1" value="2" required></label>
-<label>Desired servings<input name="desiredServings" type="number" min="1" max="20" step="1" value="4" required></label>
-<label>Original quantity<input name="quantity" type="number" min="0.000001" max="10000" step="any" value="1.5" required></label>
+<form id="portion-form" novalidate>
+<label>Ingredient name<input name="name" value="oats" maxlength="60"></label>
+<label>Unit<input name="unit" value="cup" maxlength="60"></label>
+<label>Original servings<input name="originalServings" type="number" step="any" value="2"></label>
+<label>Desired servings<input name="desiredServings" type="number" step="any" value="4"></label>
+<label>Original quantity<input name="quantity" type="number" step="any" value="1.5"></label>
 <button type="submit">Calculate amount</button></form>
 <div id="result" aria-live="polite"></div><div id="error" role="alert" aria-live="assertive"></div></main>
 <script type="module" src="./output.js"></script></body></html>

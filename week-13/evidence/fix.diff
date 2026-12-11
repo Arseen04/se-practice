@@ -1,0 +1,60 @@
+diff --git a/week-13/app/src/availability.js b/week-13/app/src/availability.js
+index c23583b..082f0bb 100644
+--- a/week-13/app/src/availability.js
++++ b/week-13/app/src/availability.js
+@@ -5,7 +5,7 @@ export function checkAvailability({ start, durationMinutes, roomBlocked, now },
+   if (invalid) return { isAvailable: false, ...invalid };
+   const startMin = toMinutes(start), endMin = startMin + Number(durationMinutes);
+   if (startMin <= toMinutes(now)) return { isAvailable: false, reasonCode: 'past_time', message: 'Choose a start time later than now.' };
+-  if (Number(durationMinutes) > 120) return { isAvailable: false, reasonCode: 'too_long', message: 'A booking can last at most 120 minutes.' };
++  if (Number(durationMinutes) > 120) return { isAvailable: false, reasonCode: 'too_long', message: `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.` };
+   if (roomBlocked) return { isAvailable: false, reasonCode: 'room_blocked', message: 'Room A-101 is blocked.' };
+   const overlap = fixedBookings.find(b => startMin < toMinutes(b.end) && endMin > toMinutes(b.start));
+   if (overlap) return { isAvailable: false, reasonCode: 'overlap', message: `Overlaps booking ${overlap.start}–${overlap.end}.` };
+diff --git a/week-13/app/tests/availability.test.js b/week-13/app/tests/availability.test.js
+new file mode 100644
+index 0000000..6bf6bef
+--- /dev/null
++++ b/week-13/app/tests/availability.test.js
+@@ -0,0 +1,41 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { bookings, checkAvailability } from '../src/availability.js';
++
++const request = (start, durationMinutes, roomBlocked = false) =>
++  checkAvailability({ start, durationMinutes, roomBlocked, now: '09:00' });
++
++test('C1: zero duration is invalid_time', () => {
++  assert.equal(request('11:30', 0).reasonCode, 'invalid_time');
++});
++
++test('C2: 120 minutes remains available', () => {
++  assert.equal(request('11:30', 120).reasonCode, 'available');
++});
++
++test('C3: 121 minutes is too_long and explains the limit', () => {
++  const result = request('11:30', 121);
++  assert.equal(result.reasonCode, 'too_long');
++  assert.match(result.message, /121/);
++  assert.match(result.message, /120/);
++  assert.match(result.message, /choose/i);
++});
++
++test('C4: an overlapping booking remains unavailable', () => {
++  assert.equal(request('10:30', 60).reasonCode, 'overlap');
++});
++
++test('C5: a blocked room remains unavailable', () => {
++  assert.equal(request('11:30', 60, true).reasonCode, 'room_blocked');
++});
++
++test('C6: an adjacent booking interval remains available', () => {
++  assert.equal(request('13:00', 60).reasonCode, 'available');
++});
++
++test('C7: the fixed bookings are unchanged', () => {
++  assert.deepEqual(bookings, [
++    { id: 'B1', start: '10:00', end: '11:00' },
++    { id: 'B2', start: '14:00', end: '15:00' },
++  ]);
++});

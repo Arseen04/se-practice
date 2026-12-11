@@ -1,6 +1,6 @@
 # Smart Campus availability checker
 
-This is a dependency-free JavaScript app. It uses Python 3 only to serve the page locally.
+This is a dependency-free JavaScript app. There are no dependencies to install. It uses Python 3 only to serve the page locally.
 
 ## Setup
 

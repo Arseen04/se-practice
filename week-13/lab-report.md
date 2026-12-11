@@ -1,30 +1,22 @@
 # Week 13 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
-
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
-Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") wherever a number is asked.
-
----
+**Name:** Not supplied in this chat  
+**Group:** Not supplied  
+**Date:** 2026-12-11
 
 ## 1. Setup
 
 | | |
 | --- | --- |
-| Starting point (`week-12`, `week-11` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Stack (language, framework, test runner) | |
-| Test command | |
-| My GitHub username | |
-| My reviewer's GitHub username (reviews my PR) | |
-| The classmate whose PR I review (GitHub username) | |
-| AI chat for Parts 7–8 (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-
----
+| Starting point (`week-12`, `week-11` or `new`) | week-12 |
+| Baseline commit — Part 1, step 5 | `57a8e4c` |
+| Stack (language, framework, test runner) | JavaScript ES modules, browser app, Node.js built-in test runner |
+| Test command | `node --test` |
+| My GitHub username | `Arseen04` |
+| My reviewer's GitHub username (reviews my PR) | Not arranged; classmate review is blocked |
+| The classmate whose PR I review (GitHub username) | Not arranged; no classmate PR URL provided |
+| AI chat for Parts 7–8 (tool) | Codex chat |
+| Its exact model (with its version, or `not displayed`) | not displayed |
 
 ## 2. Task 1 — the repository baseline
 
@@ -32,48 +24,55 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Setup command in `app/README.md` | |
-| Test command in `app/README.md` | |
-| What `app/.gitignore` excludes | |
+| Setup command in `app/README.md` | No dependencies; install Python 3 for serving the page |
+| Test command in `app/README.md` | `node --test` (Node.js 18+) |
+| What `app/.gitignore` excludes | `.env`, `.env.*`, `node_modules/`, `dist/`, `.venv/`, `__pycache__/`, `coverage/` |
 
-The output of `git check-ignore -v week-13/app/.env week-13/app/<your generated folder>`, from the
-repository root:
+The output of `git check-ignore -v` from the repository root:
 
 ```text
-(paste here)
+week-13/app/.gitignore:1:.env    week-13/app/.env
+week-13/app/.gitignore:3:node_modules/    week-13/app/node_modules/example
 ```
+
+The exact folder path without a trailing slash did not print; the nested generated path above did.
 
 ### 2.2 The baseline tests
 
-The test command and its **real** output on the baseline, before any change:
+Baseline command: `(cd week-13/app && node --test)`
 
 ```text
-(paste here)
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16.915833
 ```
-
----
 
 ## 3. Task 2 — the issues
 
 ### 3.1 Two issues
 
+GitHub issues could not be created: `gh auth status` reports the configured `Arseen04` token is invalid, and the GitHub API connection failed. No issue numbers, owners, labels, status or linked issue records exist yet.
+
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | | |
-| Title | | |
-| Current behaviour | | |
-| Expected behaviour | | |
-| Acceptance criteria | | |
-| Owner (assignee) | | |
-| Labels | | |
-| Status (board column or open / closed) | | |
-| Linked to | | |
+| GitHub number | Not created | Not created |
+| Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
+| Current behaviour | C3 returned `too_long` with “A booking can last at most 120 minutes.” It did not repeat the entered duration or advise what to do. | The baseline had no app tests pinning the 121-minute result. |
+| Expected behaviour | C3 remains `too_long`; message names 120 and the entered 121 and says to choose a duration within the limit. | Test C3's `too_long` code and message naming 120; keep C2 `available`. |
+| Acceptance criteria | AC2: duration is > 0 and <= 120 minutes. AC6: invalid inputs show understandable feedback. | C3 checks the code and new feedback; C2 remains `available`. |
+| Owner (assignee) | Not created/assigned | Not created/assigned |
+| Labels | Not created | Not created |
+| Status (board column or open / closed) | Not created | Not created |
+| Linked to | Not linked | Not linked; would be related to Issue #1 after creation |
 
 ### 3.2 The board
 
-<!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
-
----
+`evidence/issues.png` is absent because the issues were not created. No screenshot was fabricated.
 
 ## 4. Task 3 — the branch and the change
 
@@ -81,85 +80,98 @@ The test command and its **real** output on the baseline, before any change:
 
 | | |
 | --- | --- |
-| Branch name | |
-| Created from | |
+| Branch name | `fix/duration-feedback` |
+| Created from | `week-13` at baseline `57a8e4c` |
 
 ### 4.2 Its commits
 
-One row per commit on the branch. The message is the one you wrote, copied.
+These commits do not reference issue numbers because no GitHub issues could be created.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| `6f47525` | Explain entered duration on too_long result | None; issue creation blocked |
+| `6e372da` | Add C1-C7 availability regression coverage | None; issue creation blocked |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| `src/availability.js` | Changed only the `too_long` message to include the entered duration, the 120-minute limit and a next step. | Issue #1 not created |
+| `tests/availability.test.js` | Added C1–C7 checks; C3 asserts code and message details. This file exists on the feature branch, not the unmerged target branch. | Issue #2 not created |
 
 ### 4.4 The message, before and after
 
 | | Message for 11:30, 121 min |
 | --- | --- |
-| Before (baseline) | |
-| After (branch) | |
-
----
+| Before (baseline) | `A booking can last at most 120 minutes.` |
+| After (branch) | `121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.` |
 
 ## 5. Task 4 — the tests
 
 ### 5.1 C1–C7, before and after
 
-**Input** and **Expected** come from README §3.4. **Observed:** the reason code, then the message.
-**Verdict** (for the branch): `PASS`, `FAIL` or `NOT RUN`.
-
 | ID | Input | Expected | Before: observed | After: observed | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
+| C1 | 11:30, 0 min | `invalid_time` | `invalid_time` — valid start/duration message | `invalid_time` — same message | PASS |
+| C2 | 11:30, 120 min | `available` | `available` — available 11:30–13:30 | `available` — same | PASS |
+| C3 | 11:30, 121 min | `too_long` + new message | `too_long` — “A booking can last at most 120 minutes.” | `too_long` — “121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.” | PASS |
+| C4 | 10:30, 60 min | `overlap` | `overlap` — overlaps booking 10:00–11:00 | `overlap` — same | PASS |
+| C5 | 11:30, 60 min, blocked | `room_blocked` | `room_blocked` — Room A-101 is blocked | `room_blocked` — same | PASS |
+| C6 | 13:00, 60 min | `available` | `available` — available 13:00–14:00 | `available` — same | PASS |
+| C7 | Run C1–C6, inspect bookings | `unchanged` | B1 10:00–11:00 and B2 14:00–15:00 unchanged | B1 10:00–11:00 and B2 14:00–15:00 unchanged | PASS |
 
 ### 5.2 The suite on the branch
 
-The regression test (file and test name):
+The regression test: `app/tests/availability.test.js`, `C3: 121 minutes is too_long and explains the limit`.
 
-<!-- e.g. src/request.test.ts, "C3: 121 minutes is too_long and says the limit". Write below this line -->
-
-The test command and its **real** output on the branch:
+Command: `(cd week-13/app && node --test)`
 
 ```text
-(paste here)
+✔ C1: zero duration is invalid_time
+✔ C2: 120 minutes remains available
+✔ C3: 121 minutes is too_long and explains the limit
+✔ C4: an overlapping booking remains unavailable
+✔ C5: a blocked room remains unavailable
+✔ C6: an adjacent booking interval remains available
+✔ C7: the fixed bookings are unchanged
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
 ```
 
 ### 5.3 Before and after
 
-<!-- What evidence/before.png and evidence/after.png show. Write below this line -->
-
----
+`evidence/before.png` and `evidence/after.png` were not captured. The C3 outputs above are real terminal runs, not screenshots of the page.
 
 ## 6. Task 5 — the pull request
 
 | | |
 | --- | --- |
-| Pull request URL | |
-| Base ← compare | |
-| Title | |
-| Issues linked | |
+| Pull request URL | Not created; GitHub CLI token invalid and API unavailable |
+| Base ← compare | `week-13` ← `fix/duration-feedback` (intended only; no remote PR) |
+| Title | Improve feedback for invalid duration > 120 (draft only) |
+| Issues linked | None; issues not created |
 
-The description as it stands on GitHub, pasted:
+Proposed description (not posted):
 
 ```text
-(paste here)
-```
+## Problem
+The `too_long` response does not tell the student what they entered or how to fix it. Intended related issues: message improvement and C3 regression test (GitHub issues not yet created).
 
----
+## Changed files
+- `week-13/app/src/availability.js`
+- `week-13/app/tests/availability.test.js`
+
+## Test evidence
+`node --test`: 7 passed, 0 failed. C1–C7 keep the expected reason codes and bookings.
+
+## Risks
+Only the `too_long` message changes. The reason code and availability decision remain unchanged. Review and GitHub issue links are pending.
+```
 
 ## 7. Task 6 — the human code review
 
@@ -167,150 +179,147 @@ The description as it stands on GitHub, pasted:
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | |
-
-Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
+| Reviewer (GitHub username) | Not arranged; no classmate reviewer identified |
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | No classmate review received. | No PR exists to review. | no |
+| 2 | No classmate review received. | No PR exists to review. | no |
 
-**Decision:** approve / request changes / reject
+**Decision:** no review; merge gate is NO MERGE.
 
-<!-- The reviewer's justification, as written on the PR. Write below this line -->
+No reviewer justification exists because no PR or review was posted.
 
 ### 7.2 The review I gave
 
 | | |
 | --- | --- |
-| The pull request I reviewed (URL) | |
+| The pull request I reviewed (URL) | Not available; no classmate PR URL was supplied |
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | No review comment posted. | No classmate PR available. | no |
+| 2 | No review comment posted. | No classmate PR available. | no |
 
-**Decision:** approve / request changes / reject
+**Decision:** no review; a real classmate PR is needed.
 
-<!-- My justification, as I wrote it on the PR. Write below this line -->
-
----
+No decision justification exists because no review was posted.
 
 ## 8. Task 7 — the simulated AI-agent review
 
 ### 8.1 The prompt and the answer
 
-What you sent, exactly (and what you attached: the diff):
+Prompt used, with the full local diff in `evidence/fix.diff`:
 
 ```text
-(paste here)
+Review this pull request diff in read-only mode: do not rewrite or modify any file. Review it three times, as three reviewers: a security reviewer (permissions, secrets, input risks), a performance reviewer (unnecessary work, regressions) and a test reviewer (missing cases, weak assertions). For each finding give the file and line, a severity (high, medium or low) and the evidence.
 ```
 
-The answer, unedited:
+Answer from this Codex chat, recorded verbatim:
 
 ```text
-(paste here)
+Security reviewer — No security issue found in this diff (low). It changes a user-facing string and adds local tests; it adds no permissions, secrets, external calls or input execution. The only input interpolation is the already-validated duration value in the message (`src/availability.js`, too_long branch).
+
+Performance reviewer — No performance regression found (low). The added interpolation runs only on the existing `durationMinutes > 120` failure path. No booking iteration, data mutation or extra request was added.
+
+Test reviewer — Confirmed coverage weakness (low): `app/tests/availability.test.js`, C3 does not assert `result.isAvailable === false`, although it asserts `reasonCode === 'too_long'` and the required message parts. Add that assertion if the return contract should be pinned explicitly. The seven tests otherwise cover C1–C7 and fixed bookings.
 ```
 
 ### 8.2 The findings, classified
 
-**Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
-**Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
-
 | Reviewer | Finding | File and line | Severity | Classification | What I checked |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-
----
+| security | No new secrets, permissions or input execution in the diff. | `app/src/availability.js:8` | low | confirmed | Read the complete diff and verified the only dynamic value interpolated is the duration in the error message. |
+| performance | No new repeated work; interpolation is on the existing too-long branch. | `app/src/availability.js:8` | low | confirmed | Compared surrounding control flow and ran C1–C7; decision and booking logic are unchanged. |
+| tests | C3 does not assert `isAvailable` is false. | `app/src/availability.js:8` (test gap at `app/tests/availability.test.js:20-24`) | low | confirmed | Inspected the C3 assertions in the attached diff; they check code and message but omit the boolean. |
 
 ## 9. Tasks 8–9 — the background-agent task, the merge, the evidence
 
 ### 9.1 The agent-task prompt and the answer
 
-What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
+The deck prompt was included in this Codex chat as written, followed by the project file list and test command:
 
 ```text
-(paste here)
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+
+Project files: week-13/app/src/availability.js; week-13/app/src/validation.js; week-13/app/src/main.js; week-13/app/tests/availability.test.js; week-13/app/README.md. Test command: (cd week-13/app && node --test).
 ```
 
-The answer, unedited:
+Answer, verbatim:
 
 ```text
-(paste here)
+Goal: add or refine the C3 regression test for an 11:30 request of 121 minutes. Confirm the result remains unavailable with reason code `too_long` and the feedback names 121 and 120 and gives a next step. Preserve the existing decisions for C1–C7 and the fixed fictional bookings.
+
+Work on an isolated feature branch. Allowed files are `week-13/app/tests/availability.test.js` and, only if the test exposes a required message defect, `week-13/app/src/availability.js`. Inspect other repository files read-only. Run `(cd week-13/app && node --test)` using fictional data only. Stop after 10 minutes. Use a repository-only sandbox with no network, credentials, production access or writes outside the allowed files. Do not alter booking rules/data, install dependencies, access secrets, deploy, or merge into `main` or `week-13`. Return the branch name, focused diff, unedited test output and a four-heading PR description. A human maintainer reviews and approves before any merge. Roll back by closing the unmerged PR and reverting the agent branch; never reset shared history.
 ```
 
 ### 9.2 My background-agent task
 
 | | |
 | --- | --- |
-| Goal (the issue) | |
-| Allowed files | |
-| Allowed commands | |
-| Runtime limit | |
-| Sandbox | |
-| Forbidden | |
-| Must return | |
-| Human approval | |
-| Rollback | |
+| Goal (the issue) | Issue #2 was not created; intended goal is C3 regression coverage for 121 minutes. |
+| Allowed files | `week-13/app/tests/availability.test.js`; conditionally `week-13/app/src/availability.js` for the exact message only. |
+| Allowed commands | Read-only repository inspection; `(cd week-13/app && node --test)`; focused Git diff/status on its isolated branch. |
+| Runtime limit | 10 minutes |
+| Sandbox | Repository-only, isolated feature branch, no network or credentials, writes limited to allowed files. |
+| Forbidden | Secrets, production access, deployment, dependencies/install, booking rule/data changes, direct merge to `main` or `week-13`. |
+| Must return | Branch, focused diff, unedited test logs, reviewable PR description. |
+| Human approval | A repository maintainer and independent human reviewer approve before merge. |
+| Rollback | Close unmerged PR and discard isolated branch; do not reset shared history. |
 
 ### 9.3 The merge gate
 
-**Met:** `yes` or `no`.
+**Met:** no. The review and issue gates are unmet.
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | | |
-| Diff is focused; no secrets or unrelated changes | | |
-| Required tests pass and evidence is visible | | |
-| Reviewer questions are answered | | |
-| Human reviewer approves before merge | | |
+| Issue is clear and linked to the PR | no | GitHub authentication is invalid; no issues or PR exist. |
+| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` contains only the message line and the new test file; no secrets found in this diff. |
+| Required tests pass and evidence is visible | no | `node --test` passes 7/7, but required screenshots and remote PR evidence are absent. |
+| Reviewer questions are answered | no | No classmate review or review questions exist. |
+| Human reviewer approves before merge | no | No classmate reviewer approval exists. |
 
-**Decision:** MERGED / NO MERGE
+**Decision:** NO MERGE
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | |
+| Merge commit (if merged) | None |
+| Blocker and next step (if NO MERGE) | GitHub CLI token is invalid and no classmate reviewer/PR URL is available. Re-authenticate GitHub, create and link the two issues, invite a classmate, exchange reviews, capture evidence, then reassess all five gates. |
 
-`git log --oneline --graph -n 12` on `week-13`, after the decision:
+`git log --oneline --graph -n 12` on local `week-13` (no merge performed):
 
 ```text
-(paste here)
+* 57a8e4c week-13: baseline with README and .gitignore
+* 59acc9c week-03: добавил шаблон практики
 ```
 
 ### 9.4 The evidence trace
 
 | | |
 | --- | --- |
-| Issue IDs | |
-| Branch | |
-| Commit IDs | |
-| Pull request | |
-| Reviewer | |
-| Test result | |
-| Final merge status | |
+| Issue IDs | None created; GitHub API unavailable |
+| Branch | `week-13` → local `fix/duration-feedback` |
+| Commit IDs | Baseline `57a8e4c`; feature commits `6f47525`, `6e372da` |
+| Pull request | None created |
+| Reviewer | None arranged |
+| Test result | Baseline: zero tests present; feature branch: 7 passed, 0 failed; C1–C7 reason codes unchanged |
+| Final merge status | NO MERGE; all external review gates remain unmet |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
-
----
+| E1 | No real GitHub issues exist to screenshot. |
+| E2 | No browser screenshots of baseline and changed page were captured. |
+| E3 | No PR conversation exists to screenshot. |
+| L1 | Classmate reviewer and classmate PR are not available. |
+| L3 | Issues, numbers, owners, labels, board status and link do not exist. |
+| L4 | Feature commits cannot reference real issue numbers because issues were not created. |
+| L6 | No remote PR exists. |
+| L7–L8 | Neither classmate review took place. |
+| L11–L12 | NO MERGE is recorded; issue/PR/reviewer trace remains absent. |
+| L13 | Reflection left for the student to write in their own words. |
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the collaboration prevented or
-     improved. Name at least one issue (#4), case (C3) or review comment.
-     Worthless: "Code review is important and teamwork helps. AI was useful."
-     Worth everything: "My reviewer asked whether C2 still passed, and it did not: my new check used
-     >= 120, so 120 minutes became too_long. Without the review that would have reached week-13.
-     The AI's security reviewer said the message 'leaks the duration', which I marked unsupported:
-     it is the student's own input. Issue #5's test now pins both the code and the limit." -->
-
-<!-- Write your reflection below this line -->
+<!-- Student must write this 80–150 word reflection in their own words. It is intentionally left blank rather than generated by AI. -->

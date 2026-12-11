@@ -56,23 +56,23 @@ Baseline command: `(cd week-13/app && node --test)`
 
 ### 3.1 Two issues
 
-GitHub issues could not be created: `gh auth status` reports the configured `Arseen04` token is invalid, and the GitHub API connection failed. No issue numbers, owners, labels, status or linked issue records exist yet.
+`gh auth status` reported an invalid CLI token and its API request failed. I used the authenticated GitHub browser session to create and verify issues #13 and #14 instead.
 
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | Not created | Not created |
+| GitHub number | #13 | #14 |
 | Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
 | Current behaviour | C3 returned `too_long` with “A booking can last at most 120 minutes.” It did not repeat the entered duration or advise what to do. | The baseline had no app tests pinning the 121-minute result. |
 | Expected behaviour | C3 remains `too_long`; message names 120 and the entered 121 and says to choose a duration within the limit. | Test C3's `too_long` code and message naming 120; keep C2 `available`. |
 | Acceptance criteria | AC2: duration is > 0 and <= 120 minutes. AC6: invalid inputs show understandable feedback. | C3 checks the code and new feedback; C2 remains `available`. |
-| Owner (assignee) | Not created/assigned | Not created/assigned |
-| Labels | Not created | Not created |
-| Status (board column or open / closed) | Not created | Not created |
-| Linked to | Not linked | Not linked; would be related to Issue #1 after creation |
+| Owner (assignee) | Arseen04 | Arseen04 |
+| Labels | `bug` | `bug` |
+| Status (board column or open / closed) | open (Todo) | open (Todo) |
+| Linked to | No outgoing link; #14 points back to this issue | Related to #13 |
 
 ### 3.2 The board
 
-`evidence/issues.png` is absent because the issues were not created. No screenshot was fabricated.
+Issues #13 and #14 were created, assigned, labeled and linked in the Issue #2 body. `evidence/issues.png` is absent because I did not capture the required screenshot; no screenshot was fabricated.
 
 ## 4. Task 3 — the branch and the change
 
@@ -89,8 +89,8 @@ These commits do not reference issue numbers because no GitHub issues could be c
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| `6f47525` | Explain entered duration on too_long result | None; issue creation blocked |
-| `6e372da` | Add C1-C7 availability regression coverage | None; issue creation blocked |
+| `5349102` | Explain entered duration on too_long result (#13) | #13 |
+| `464e51e` | Add C1-C7 regression tests for issue #14 (#14) | #14 |
 
 ### 4.3 The changed files
 
@@ -151,16 +151,16 @@ Command: `(cd week-13/app && node --test)`
 
 | | |
 | --- | --- |
-| Pull request URL | Not created; GitHub CLI token invalid and API unavailable |
-| Base ← compare | `week-13` ← `fix/duration-feedback` (intended only; no remote PR) |
-| Title | Improve feedback for invalid duration > 120 (draft only) |
-| Issues linked | None; issues not created |
+| Pull request URL | Pending creation after publishing `week-13` |
+| Base ← compare | `week-13` ← `fix/duration-feedback` |
+| Title | Improve the 121-minute duration feedback |
+| Issues linked | #13 and #14 (intended in PR description) |
 
 Proposed description (not posted):
 
 ```text
 ## Problem
-The `too_long` response does not tell the student what they entered or how to fix it. Intended related issues: message improvement and C3 regression test (GitHub issues not yet created).
+The `too_long` response does not tell the student what they entered or how to fix it. Related issues: #13 (feedback) and #14 (C3 regression test).
 
 ## Changed files
 - `week-13/app/src/availability.js`
@@ -170,7 +170,10 @@ The `too_long` response does not tell the student what they entered or how to fi
 `node --test`: 7 passed, 0 failed. C1–C7 keep the expected reason codes and bookings.
 
 ## Risks
-Only the `too_long` message changes. The reason code and availability decision remain unchanged. Review and GitHub issue links are pending.
+Only the `too_long` message changes. The reason code and availability decision remain unchanged. The required before/after screenshots are still missing.
+
+## Merge gate
+Please review the boundary at C2 (120 minutes) and C3 (121 minutes). Do not merge until a classmate approves, all review questions are answered, and all five gates pass.
 ```
 
 ## 7. Task 6 — the human code review
@@ -257,7 +260,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 
 | | |
 | --- | --- |
-| Goal (the issue) | Issue #2 was not created; intended goal is C3 regression coverage for 121 minutes. |
+| Goal (the issue) | Issue #14: add C3 regression coverage for 121 minutes. |
 | Allowed files | `week-13/app/tests/availability.test.js`; conditionally `week-13/app/src/availability.js` for the exact message only. |
 | Allowed commands | Read-only repository inspection; `(cd week-13/app && node --test)`; focused Git diff/status on its isolated branch. |
 | Runtime limit | 10 minutes |
@@ -273,7 +276,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | no | GitHub authentication is invalid; no issues or PR exist. |
+| Issue is clear and linked to the PR | no | Issues #13 and #14 are complete and #14 links to #13; PR not yet created to link them there. |
 | Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` contains only the message line and the new test file; no secrets found in this diff. |
 | Required tests pass and evidence is visible | no | `node --test` passes 7/7, but required screenshots and remote PR evidence are absent. |
 | Reviewer questions are answered | no | No classmate review or review questions exist. |
@@ -284,23 +287,23 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | | |
 | --- | --- |
 | Merge commit (if merged) | None |
-| Blocker and next step (if NO MERGE) | GitHub CLI token is invalid and no classmate reviewer/PR URL is available. Re-authenticate GitHub, create and link the two issues, invite a classmate, exchange reviews, capture evidence, then reassess all five gates. |
+| Blocker and next step (if NO MERGE) | No classmate reviewer or classmate PR URL is available; required screenshots are also missing. Arrange the two-way classmate review, capture the evidence, then reassess all five gates. |
 
 `git log --oneline --graph -n 12` on local `week-13` (no merge performed):
 
 ```text
+* 027d978 week-13: record NO MERGE gates and checker findings
 * 0734090 week-13: record test evidence and honest merge gate
 * 57a8e4c week-13: baseline with README and .gitignore
-* 59acc9c week-03: добавил шаблон практики
 ```
 
 ### 9.4 The evidence trace
 
 | | |
 | --- | --- |
-| Issue IDs | None created; GitHub API unavailable |
+| Issue IDs | #13 (message) and #14 (regression test, Related to #13) |
 | Branch | `week-13` → local `fix/duration-feedback` |
-| Commit IDs | Baseline `57a8e4c`; feature commits `6f47525`, `6e372da` |
+| Commit IDs | Baseline `57a8e4c`; feature commits `5349102` (#13), `464e51e` (#14) |
 | Pull request | None created |
 | Reviewer | None arranged |
 | Test result | Baseline: zero tests present; feature branch: 7 passed, 0 failed; C1–C7 reason codes unchanged |
@@ -308,17 +311,16 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-The checker returned **10 PASS, 11 FAIL, 0 ERROR**. These are the 11 declared failures:
+The checker returned **11 PASS, 10 FAIL, 0 ERROR**. These are the 10 declared failures:
 
 | Check | Why it stays |
 | --- | --- |
 | A1 | The regression test exists on the unmerged feature branch; it was not copied into the target branch before approval. |
-| E1 | No real GitHub issues exist to screenshot. |
+| E1 | Issues #13 and #14 exist, but the required issues screenshot was not captured. |
 | E2 | No browser screenshots of baseline and changed page were captured. |
 | E3 | No PR conversation exists to screenshot. |
 | L1 | Classmate reviewer and classmate PR are not available. |
-| L3 | Issues, numbers, owners, labels, board status and link do not exist. |
-| L4 | Feature commits cannot reference real issue numbers because issues were not created. |
+| L4 | Feature commits reference #13 and #14; checker currently cannot resolve the test path on the unmerged target branch. |
 | L6 | No remote PR exists. |
 | L7–L8 | Neither classmate review took place. |
 | L11 | NO MERGE is recorded because issue and independent review gates remain unmet. |

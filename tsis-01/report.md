@@ -104,7 +104,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | pending | None | Baseline, requirements, stories, backlog, content classification and risks drafted; owner confirmation remains required. |
-| CP2 Design | | | | |
+| CP2 Design | CSS geometric motif | `site/styles.css` | Original CSS; no third-party assets. | |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -159,29 +159,30 @@ Contact route is not approved yet. Proposed option: link to the owner’s public
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home: introduction → about → selected learning work → contact/privacy → footer.
+Primary path: keyboard/skip navigation or section anchors. Language controls are always in the header; all three choices keep the same fragment.
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.puml` (PlantUML Salt source) |
+| Mobile | `design/wireframe-mobile.puml` (PlantUML Salt source) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | `design/sequence.mmd` |
+| Structure | class | `design/components.mmd` |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One static document with semantic header, main and footer; introduction, about, work and contact sections; content dictionary separated into a JavaScript module. |
+| Navigation | Header anchors target section IDs; URL fragments preserve position. A skip link goes to main content. |
+| Language switching | Buttons update the text dictionary, document `lang`, title/description and aria labels while keeping the current hash. Preference is stored in localStorage with a guarded fallback. |
+| Storage | No server or personal-data storage. Browser localStorage is used only for the visitor language preference; content remains in static source files. |
 
 ### 4.4 Design decisions
 
@@ -189,8 +190,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Use semantic HTML and plain CSS instead of a component framework. | A framework/template | Smaller static release and no external runtime; hand-written styles require care for responsive and accessible states. |
+| 2 | Keep one HTML page with content dictionaries for three languages. | Three separate translated pages | Easier consistency and hash-preserving switching; client-side JS is required for translation. |
 
 ### 4.5 Reused components
 
@@ -199,7 +200,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| None external | Not applicable; all HTML, CSS, and JavaScript are original. | Not applicable |
 
 ---
 

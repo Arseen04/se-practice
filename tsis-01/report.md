@@ -105,7 +105,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | pending | None | Baseline, requirements, stories, backlog, content classification and risks drafted; owner confirmation remains required. |
 | CP2 Design | CSS geometric motif | `site/styles.css` | Original CSS; no third-party assets. | |
-| CP3 Prototype | | | | |
+| CP3 Prototype | 2026-12-11 | pending | None | First static AI output will be committed unchanged; owner review and first-output hash will be added after commit. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -120,11 +120,11 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Initials A.S. and KBTU student status | yes | yes | yes | Owner-confirmed facts; translation drafted by assistant | Owner permission for these facts; translation review pending |
+| About and learning-project description | yes | yes | yes | Assistant drafted for owner; owner review pending | Original copy; no external licence |
+| Navigation, section labels and privacy note | yes | yes | yes | Assistant drafted for owner | Original copy; no external licence |
+| CSS abstract geometry | n/a | n/a | n/a | Assistant-created for site owner | Original CSS; no external image or font |
+| Direct contact method | n/a | n/a | n/a | No contact item included until owner selects one | No external item used |
 
 ### 3.2 Personal details
 
@@ -132,9 +132,11 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| Preferred name and confirmed study focus | public after review | Verify every sentence before release. |
-| Site source and design | public | Created for this assignment. |
-| Contact via chosen public profile | public if approved | No phone, address or personal email displayed. |
+| Full name | omitted | Owner approved initials only; no full name appears. |
+| Initials A.S. | public | Owner selected initials for this site. |
+| KBTU student status | public | Owner confirmed this status for publication. |
+| Portfolio source and design | public | This assignment is intended to publish the source. |
+| Direct contact details | omitted | No email, phone, or account link has been approved for publication. |
 | Student ID, home address, phone, grades, documents | omitted | High sensitivity and outside scope. |
 | Other people’s names, images or information | omitted | No permission obtained; none included. |
 
@@ -150,7 +152,7 @@ language version exists (`n/a` for an image without text).
 
 ### 3.4 Contact method
 
-Contact route is not approved yet. Proposed option: link to the owner’s public GitHub profile only; do not add an email, phone, or form until the owner selects it. This avoids collecting visitor data and exposing private contact details.
+A direct contact method is not included because the owner has not approved an email address, account link, or form. The site explains that a method can be added after the owner chooses one. This avoids exposing extra identity details or collecting visitor data; the contact requirement remains incomplete.
 
 ---
 
@@ -208,12 +210,12 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `0ea93b4` (first-output files SHA-256: `index.html` c8b1912dcbee478a124bac17b232c606fdd782f9ae3a0b0faca7084f523a9b9b; `styles.css` 896f07909ad1352041bb36e455e05c6872fdca1df449373a3c472fc5568669b0; `content.js` ac97ea5bf7011e6ad112760c60f7a1c71c06ae18d7c6ffbfe7e05101ebfea84c; `app.js` f4f6bac00a36592039f143c9a8c5e077b3b401f2dac14a2b26ed7a85c1477f1d).
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -223,11 +225,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Inspected all four first-output source files and removed the unused validation copy entry from the final content dictionary; no unused package/runtime code was found. |
+| Placeholder text | Checked HTML and dictionaries for sample filler; no Lorem ipsum or named demo profile remains. |
+| Fabricated claims | Replaced the tentative full name with A.S., added the owner-confirmed KBTU student status, removed city coordinates and changed “published project” wording to avoid claiming a launch. Translation review remains pending. |
+| Exposed secrets | Searched the site source for credentials and key-like patterns; none found. |
+| Unnecessary packages | No packages or external libraries are used. |
 
 ---
 
@@ -305,7 +307,7 @@ The tool, what it checked, and its real output or score.
 | | | |
 
 ```text
-(paste here)
+Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
 ```
 
 ### 7.4 Manual user test
@@ -348,7 +350,7 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Build a distinct, static, trilingual personal learning portfolio from the supplied TSIS brief and sitemap. Use semantic HTML, CSS and vanilla JavaScript, no paid service or third-party asset. Keep English, Russian and Kazakh text and metadata in one content module; preserve section hash while switching language, declare UTF-8 and lang, provide keyboard and mobile navigation, visible focus, reduced-motion support, and a privacy note. Avoid student ID, phone, address, grades, certificates, unsupported biography claims, other people’s details, and forms. Use initials A.S. and confirmed KBTU student status only. Do not add a full name or contact account. Create a warm editorial visual identity using CSS geometry only. Keep content concise and ensure 320px mobile layout.
 ```
 
 ### 8.3 Suggestions and decisions

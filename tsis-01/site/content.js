@@ -1,0 +1,57 @@
+/* All visitor-facing copy and page metadata live here, apart from layout. */
+window.PORTFOLIO_COPY = {
+  en: {
+    title: 'A.S. — learning in public', description: 'A personal learning portfolio and project notebook.',
+    skip: 'Skip to content', navLabel: 'Primary navigation', chooseLanguage: 'Choose language', wordmark: 'FIELD NOTES<br>ON LEARNING', menu: 'Menu', menuLabel: 'Toggle navigation',
+    navAbout: 'About', navWork: 'Work', navContact: 'Contact', heroKicker: "A STUDENT'S OPEN NOTEBOOK",
+    heroTitle: 'Curiosity,<br>made <em>visible.</em>', heroIntro: 'A small corner of the internet for the things I’m learning, making, and still figuring out.',
+    heroCta: 'See what I’m making', heroIndex: 'PERSONAL SITE · 2026', artNoteTop: 'IDEAS IN PROGRESS', artNoteBottom: 'LEARN · MAKE · REPEAT',
+    scrollNote: 'SCROLL TO EXPLORE', aboutLabel: 'A LITTLE ABOUT ME',
+    aboutTitle: 'Learning is more interesting when you can <em>share the process.</em>',
+    aboutText: 'I’m a KBTU student building a home for learning notes and small experiments. This page is a work in progress, just like the skills behind it.',
+    principleOne: 'Stay curious', principleTwo: 'Make things useful', principleThree: 'Keep learning out loud',
+    workLabel: 'SELECTED WORK', workTitle: 'A first thing<br>I’m <em>building.</em>', workAside: 'A small project, built to learn by doing.',
+    projectType: 'PERSONAL · WEB', projectTitle: 'A multilingual portfolio',
+    projectText: 'This portfolio is a small learning project: one responsive layout, three languages, and a little room to grow.',
+    workNote: 'More notes can find their way here as I make them.', contactLabel: 'SAY HELLO', contactKicker: 'OPEN TO A GOOD CONVERSATION',
+    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'I will add a public contact method here after choosing one I’m comfortable sharing.',
+    contactCta: 'Contact method to be selected', privacyText: 'This site stores only your language preference in your browser; it collects no personal information and uses no tracking cookies.',
+    footerCopy: 'Made with care, and still learning.', backTop: 'BACK TO TOP ↑', validationRequired: 'This language is unavailable. English is selected.'
+  },
+  ru: {
+    title: 'A.S. — учусь и делюсь процессом', description: 'Личное портфолио и заметки о проектах и учёбе.',
+    skip: 'Перейти к содержимому', navLabel: 'Основная навигация', chooseLanguage: 'Выбрать язык', wordmark: 'ЗАМЕТКИ<br>ОБ УЧЁБЕ', menu: 'Меню', menuLabel: 'Открыть или закрыть навигацию',
+    navAbout: 'Обо мне', navWork: 'Работы', navContact: 'Контакт', heroKicker: 'ОТКРЫТЫЕ ЗАМЕТКИ СТУДЕНТА',
+    heroTitle: 'Любопытство,<br>на <em>виду.</em>', heroIntro: 'Небольшое место в интернете для того, чему я учусь, что создаю и в чём ещё разбираюсь.',
+    heroCta: 'Посмотреть работы', heroIndex: 'ЛИЧНЫЙ САЙТ · 2026', artNoteTop: 'ИДЕИ В РАБОТЕ', artNoteBottom: 'УЧИСЬ · СОЗДАВАЙ · ПОВТОРЯЙ',
+    scrollNote: 'ПРОКРУТИТЕ ВНИЗ', aboutLabel: 'НЕМНОГО ОБО МНЕ',
+    aboutTitle: 'Учиться интереснее, когда можно <em>делиться процессом.</em>',
+    aboutText: 'Я учусь в KBTU и создаю эту страницу для учебных заметок и небольших экспериментов. Она развивается — как и навыки, которые за ней стоят.',
+    principleOne: 'Сохранять интерес', principleTwo: 'Создавать полезное', principleThree: 'Делиться тем, чему учусь',
+    workLabel: 'НЕКОТОРЫЕ РАБОТЫ', workTitle: 'Первый проект,<br>который я <em>создаю.</em>', workAside: 'Небольшой проект, чтобы учиться на практике.',
+    projectType: 'ЛИЧНОЕ · ВЕБ', projectTitle: 'Многоязычное портфолио',
+    projectText: 'Это небольшая учебная работа: адаптивная вёрстка, три языка и место для будущих проектов.',
+    workNote: 'Здесь появятся новые заметки, когда я буду их создавать.', contactLabel: 'БУДУ РАД ОБЩЕНИЮ', contactKicker: 'ОТКРЫТ К ИНТЕРЕСНОМУ РАЗГОВОРУ',
+    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Я добавлю способ связи, когда выберу тот, которым готов поделиться.',
+    contactCta: 'Способ связи будет выбран', privacyText: 'Сайт хранит в браузере только выбранный язык; он не собирает личные данные и не использует отслеживающие cookie.',
+    footerCopy: 'Сделано внимательно. Учёба продолжается.', backTop: 'НАВЕРХ ↑', validationRequired: 'Этот язык недоступен. Выбран английский.'
+  },
+  kk: {
+    title: 'A.S. — үйреніп, бөлісіп жүрмін', description: 'Оқу мен жобалар туралы жеке портфолио және жазбалар.',
+    skip: 'Негізгі мазмұнға өту', navLabel: 'Негізгі навигация', chooseLanguage: 'Тілді таңдау', wordmark: 'ОҚУ ТУРАЛЫ<br>ЖАЗБАЛАР', menu: 'Мәзір', menuLabel: 'Навигацияны ашу немесе жабу',
+    navAbout: 'Өзім туралы', navWork: 'Жұмыстар', navContact: 'Байланыс', heroKicker: 'СТУДЕНТТІҢ АШЫҚ ЖАЗБАЛАРЫ',
+    heroTitle: 'Қызығушылықты<br><em>көрсетейік.</em>', heroIntro: 'Үйреніп жүргенім, жасап көргенім және әлі де зерттеп жүргенім туралы шағын интернет-бұрыш.',
+    heroCta: 'Жұмыстарды көру', heroIndex: 'ЖЕКЕ САЙТ · 2026', artNoteTop: 'ИДЕЯЛАРДЫҢ ЖҰМЫС ҮСТІНДЕГІ КЕЗІ', artNoteBottom: 'ҮЙРЕН · ЖАСА · ҚАЙТАЛА',
+    scrollNote: 'ТӨМЕН ЖЫЛЖЫТЫҢЫЗ', aboutLabel: 'ӨЗІМ ТУРАЛЫ ҚЫСҚАША',
+    aboutTitle: 'Үйрену барысын <em>бөліскенде</em> қызығырақ болады.',
+    aboutText: 'Мен KBTU студентімін. Бұл бетті оқу жазбалары мен шағын тәжірибелерге арнап жасап жүрмін. Оның өзі де, осы жобаны жасауға қажет дағдылар да әлі дамып келеді.',
+    principleOne: 'Қызығушылықты сақтау', principleTwo: 'Пайдалы дүние жасау', principleThree: 'Үйренгеніңмен бөлісу',
+    workLabel: 'ТАҢДАЛҒАН ЖҰМЫС', workTitle: 'Алғашқы жобамды<br><em>жасап жүрмін.</em>', workAside: 'Іс жүзінде үйренуге арналған шағын жоба.',
+    projectType: 'ЖЕКЕ · ВЕБ', projectTitle: 'Үш тілдегі портфолио',
+    projectText: 'Бұл — шағын оқу жобасы: экранға бейімделетін дизайн, үш тіл және жаңа жұмыстарға арналған орын.',
+    workNote: 'Жаңа жазбалар дайын болған сайын осында қосамын.', contactLabel: 'СӘЛЕМ АЙТЫҢЫЗ', contactKicker: 'ЖАҚСЫ ӘҢГІМЕГЕ ӘРҚАШАН ДАЙЫНМЫН',
+    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Өзіммен бөлісуге ыңғайлы байланыс тәсілін таңдаған соң, осында қосамын.',
+    contactCta: 'Байланыс тәсілі таңдалады', privacyText: 'Сайт браузерде тек таңдалған тілді сақтайды; жеке деректерді жинамайды және бақылау cookie файлдарын қолданбайды.',
+    footerCopy: 'Ықыласпен жасалды. Үйрену жалғасуда.', backTop: 'ЖОҒАРЫҒА ↑', validationRequired: 'Бұл тіл қолжетімсіз. Ағылшын тілі таңдалды.'
+  }
+};

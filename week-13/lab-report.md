@@ -289,6 +289,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 `git log --oneline --graph -n 12` on local `week-13` (no merge performed):
 
 ```text
+* 0734090 week-13: record test evidence and honest merge gate
 * 57a8e4c week-13: baseline with README and .gitignore
 * 59acc9c week-03: добавил шаблон практики
 ```
@@ -307,8 +308,11 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
+The checker returned **10 PASS, 11 FAIL, 0 ERROR**. These are the 11 declared failures:
+
 | Check | Why it stays |
 | --- | --- |
+| A1 | The regression test exists on the unmerged feature branch; it was not copied into the target branch before approval. |
 | E1 | No real GitHub issues exist to screenshot. |
 | E2 | No browser screenshots of baseline and changed page were captured. |
 | E3 | No PR conversation exists to screenshot. |
@@ -317,7 +321,7 @@ Work on an isolated feature branch. Allowed files are `week-13/app/tests/availab
 | L4 | Feature commits cannot reference real issue numbers because issues were not created. |
 | L6 | No remote PR exists. |
 | L7–L8 | Neither classmate review took place. |
-| L11–L12 | NO MERGE is recorded; issue/PR/reviewer trace remains absent. |
+| L11 | NO MERGE is recorded because issue and independent review gates remain unmet. |
 | L13 | Reflection left for the student to write in their own words. |
 
 ## 10. Reflection

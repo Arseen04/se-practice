@@ -95,6 +95,17 @@ h3 { margin-bottom: .7rem; font: 500 clamp(1.8rem, 3vw, 2.7rem)/1.1 var(--serif)
 .contact-panel > p:not(.eyebrow) { max-width: 410px; color: #cad0c9; }
 .button-light { margin-top: 1rem; background: var(--lime); color: var(--ink); }
 .button-light:hover { background: #e5f49b; }
+.contact-form { max-width: 610px; margin-top: 2rem; display: grid; gap: .65rem; }
+.contact-form > label:not(.consent-label) { margin-top: .35rem; color: var(--paper); font-size: .8rem; font-weight: 650; }
+.contact-form input:not([type="checkbox"]) { width: 100%; min-height: 48px; padding: .7rem .85rem; border: 1px solid #75857b; border-radius: 2px; background: #f3f0e8; color: var(--ink); font: inherit; }
+.contact-form input::placeholder { color: #6c7770; }
+.contact-form .consent-label { display: flex; align-items: flex-start; gap: .65rem; margin: .5rem 0; color: #cad0c9; font-size: .78rem; }
+.contact-form input[type="checkbox"] { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; margin-top: .15rem; accent-color: var(--lime); }
+.contact-form .button { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+.contact-form .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.form-status { min-height: 1.5em; margin: .35rem 0 0; color: #cad0c9; font-size: .78rem; }
+.form-trap, .form-result-frame { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact-profile { display: inline-flex; gap: 1rem; margin-top: 1.4rem; color: var(--lime); font-size: .8rem; text-underline-offset: .2rem; }
 .privacy-note { max-width: 560px; display: flex; gap: .85rem; margin: 1.4rem 0 0 12%; color: var(--muted); font-size: .78rem; }
 .privacy-icon { color: #809441; font-size: 1.1rem; }
 .site-footer { min-height: 100px; display: flex; align-items: center; gap: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .7rem; }

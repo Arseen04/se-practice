@@ -31,16 +31,16 @@ site:                           # exactly as in report.md section 9.1
   languages: [kk, ru, en]
   authentication: none
 
-counts:                         # checker measured, CP4 run
-  functional_requirements: 8
+counts:                         # current local site suite
+  functional_requirements: 9
   nonfunctional_requirements: 6
   user_stories: 6
   acceptance_criteria: 6
-  tests: 17
-  tests_passed: 16
+  tests: 20
+  tests_passed: 19
   exchanges: 1
 
-checker:                        # run before CP4 commit; re-run after any edits
+checker:                        # latest course checker run; update after edits
   pass: 18
   fail: 8
   error: 0

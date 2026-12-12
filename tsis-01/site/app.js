@@ -1,6 +1,8 @@
 (() => {
   const copy = window.PORTFOLIO_COPY;
   const allowed = ['kk', 'ru', 'en'];
+  // Set this to the deployed Google Apps Script /exec URL after following ../deploy/SETUP.md.
+  const CONTACT_ENDPOINT = '';
   const normalizeHash = () => {
     const raw = (location.hash || '#home').slice(1).split(/[?&]/, 1)[0];
     try {
@@ -36,6 +38,16 @@
       const value = strings[element.dataset.i18nAria];
       if (value !== undefined) element.setAttribute('aria-label', value);
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      const value = strings[element.dataset.i18nPlaceholder];
+      if (value !== undefined) element.setAttribute('placeholder', value);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+      const value = strings[element.dataset.i18nTitle];
+      if (value !== undefined) element.setAttribute('title', value);
+    });
+    const currentStatus = document.querySelector('#form-status');
+    if (currentStatus.dataset.statusKey) currentStatus.textContent = strings[currentStatus.dataset.statusKey];
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
@@ -63,6 +75,33 @@
       menu.setAttribute('aria-expanded', 'false');
       nav.classList.remove('is-open');
     }
+  });
+  const form = document.querySelector('#contact-form');
+  const status = document.querySelector('#form-status');
+  const setFormStatus = (key) => { status.dataset.statusKey = key; status.textContent = copy[language][key]; };
+  let formTimer;
+  setFormStatus('formSetupNotice');
+  if (CONTACT_ENDPOINT) {
+    form.action = CONTACT_ENDPOINT;
+    form.querySelector('[type="submit"]').disabled = false;
+    setFormStatus('formReady');
+  }
+  form.addEventListener('submit', (event) => {
+    if (!CONTACT_ENDPOINT) {
+      event.preventDefault();
+      setFormStatus('formSetupNotice');
+      return;
+    }
+    setFormStatus('formSending');
+    clearTimeout(formTimer);
+    formTimer = setTimeout(() => { setFormStatus('formError'); }, 15000);
+  });
+  window.addEventListener('message', (event) => {
+    const frame = document.querySelector('.form-result-frame');
+    if (event.source !== frame.contentWindow || event.data?.type !== 'portfolio-contact-result') return;
+    clearTimeout(formTimer);
+    setFormStatus(event.data.ok ? 'formSuccess' : 'formError');
+    if (event.data.ok) form.reset();
   });
   window.addEventListener('hashchange', () => {
     const safeHash = normalizeHash();

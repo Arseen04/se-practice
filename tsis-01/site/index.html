@@ -81,10 +81,21 @@
       <div class="contact-panel">
         <p class="eyebrow" data-i18n="contactKicker">OPEN TO A GOOD CONVERSATION</p>
         <h2 id="contact-title" data-i18n="contactTitle">Have an idea<br>to <em>exchange?</em></h2>
-        <p data-i18n="contactText">For an easy direct contact, use my public GitHub profile.</p>
-        <a class="button button-light" href="https://github.com/Arseen04" target="_blank" rel="noopener noreferrer"><span data-i18n="contactCta">Find me on GitHub</span><span aria-hidden="true">↗</span></a>
+        <p data-i18n="contactText">Leave your name and GitHub profile if you’d like me to get in touch.</p>
+        <form class="contact-form" id="contact-form" action="#" method="post" target="contact-result-frame">
+          <label for="visitor-name" data-i18n="formNameLabel">Name</label>
+          <input id="visitor-name" name="name" type="text" maxlength="80" autocomplete="name" required data-i18n-placeholder="formNamePlaceholder" placeholder="Your name">
+          <label for="visitor-github" data-i18n="formGithubLabel">GitHub profile URL</label>
+          <input id="visitor-github" name="github" type="url" maxlength="200" inputmode="url" placeholder="https://github.com/username" pattern="https://github\.com/[A-Za-z0-9][A-Za-z0-9-]{0,38}/?" required data-i18n-title="formGithubHelp" title="Enter a GitHub profile URL">
+          <div class="form-trap" aria-hidden="true"><label for="visitor-website">Website</label><input id="visitor-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent-label"><input name="consent" type="checkbox" value="yes" required><span data-i18n="formConsent">I agree that my name and GitHub profile will be sent to A.S. by email so A.S. can contact me.</span></label>
+          <button class="button button-light" type="submit" disabled><span data-i18n="formSubmit">Send details</span><span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="formSetupNotice">Form setup is not finished yet. Please use the GitHub profile link below.</p>
+        </form>
+        <iframe class="form-result-frame" name="contact-result-frame" data-i18n-title="formFrameTitle" title="Form submission result"></iframe>
+        <a class="contact-profile" href="https://github.com/Arseen04" target="_blank" rel="noopener noreferrer"><span data-i18n="contactCta">Or find me on GitHub</span><span aria-hidden="true">↗</span></a>
       </div>
-      <p class="privacy-note"><span class="privacy-icon" aria-hidden="true">◌</span><span data-i18n="privacyText">A small privacy note: this site collects no personal information and uses no tracking cookies.</span></p>
+      <p class="privacy-note"><span class="privacy-icon" aria-hidden="true">◌</span><span data-i18n="privacyText">Submitting sends your name and GitHub profile to A.S. by email through Google Apps Script for follow-up. Do not submit sensitive information. This site uses no tracking cookies.</span></p>
     </section>
   </main>
 

@@ -15,7 +15,7 @@ content = (SITE / "content.js").read_text(encoding="utf-8")
 class Markup(HTMLParser):
     def __init__(self):
         super().__init__(); self.ids = set(); self.hash_links = []; self.external = []
-        self.tags = []; self.images_missing_alt = []; self.forms = 0
+        self.tags = []; self.images_missing_alt = []; self.forms = 0; self.inputs = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs); self.tags.append(tag)
         if "id" in attrs: self.ids.add(attrs["id"])
@@ -25,6 +25,7 @@ class Markup(HTMLParser):
             self.external.append(attrs)
         if tag == "img" and "alt" not in attrs: self.images_missing_alt.append(attrs)
         if tag == "form": self.forms += 1
+        if tag == "input": self.inputs.append(attrs)
 
 parser = Markup(); parser.feed(html)
 results = []
@@ -40,8 +41,16 @@ check("responsive layout", "Mobile and tablet breakpoints exist", "@media (max-w
 external_safe = all(a.get("href") == "https://github.com/Arseen04" and {"noopener", "noreferrer"}.issubset(set(a.get("rel", "").split())) for a in parser.external)
 check("links", "Internal links resolve and approved external link is protected", all(link in parser.ids for link in parser.hash_links) and external_safe,
       f"internal links resolve; {len(parser.external)} owner-approved GitHub link(s), rel protected")
-check("forms", "No form or user-input controls are exposed", parser.forms == 0 and not re.search(r"<input\b|<textarea\b|<select\b", html, re.I),
-      "no form/input controls by design; contact uses an owner-approved public profile")
+form_fields = {x.get("name") for x in parser.inputs}
+check("forms", "Contact form collects only approved fields and required consent", parser.forms == 1 and {"name", "github", "website", "consent"}.issubset(form_fields) and any(x.get("type") == "checkbox" and x.get("name") == "consent" and "required" in x for x in parser.inputs),
+      f"one form; visitor fields are name/GitHub plus consent and an inert honeypot; controls={sorted(form_fields)}")
+check("forms", "Form delivery is transparent until configured", 'const CONTACT_ENDPOINT = \'\';' in app and "formSetupNotice" in app and 'name="contact-result-frame"' in html and 'type="submit" disabled' in html,
+      "unconfigured site reports setup pending and disables submission instead of pretending to deliver data")
+receiver = (ROOT / "deploy" / "google-apps-script.gs").read_text(encoding="utf-8")
+check("input validation", "Email receiver validates consent and GitHub URL", "profilePattern.test(github)" in receiver and "!consent" in receiver and "clean_(data.name, 80)" in receiver,
+      "server-side name length, profile URL and consent checks found")
+check("security", "Email recipient is not exposed in the public site", "MailApp.sendEmail" in receiver and "getProperty('RECIPIENT_EMAIL')" in receiver and "RECIPIENT_EMAIL" not in app + html,
+      "receiver reads the recipient from Apps Script properties; recipient is absent from public site source")
 access = all(x in html for x in ('<header', '<nav', '<main', '<footer', 'class="skip-link"', 'aria-pressed')) and ":focus-visible" in css and "prefers-reduced-motion" in css and not parser.images_missing_alt
 check("accessibility", "Landmarks, skip link, focus, reduced motion, alt review", access,
       f"landmarks/skip/focus/reduced-motion present; {len(parser.images_missing_alt)} images missing alt (zero images expected)")
@@ -52,12 +61,16 @@ check("browser compatibility", "JavaScript parses in Node", node.returncode == 0
 check("error handling", "Storage and invalid-language fallbacks are guarded", "try { localStorage" in app and "catch" in app and "invalidLanguage" in app and "validationRequired" in content and "decodeURIComponent" in app and "getElementById" in app,
       "localStorage try/catch, unavailable-language message, and safe malformed-fragment handling found")
 check("deployed-site", "Public HTTPS deployment responds", False,
-      "FAIL: no InfinityFree account, subdomain, or public URL exists yet")
+      "FAIL: no verified InfinityFree public URL exists yet")
 locale_blocks = re.findall(r"\b(kk|ru|en):\s*\{(.*?)\n\s*\},?", content, re.S)
 locale = {k: set(re.findall(r"\b([A-Za-z][A-Za-z0-9]*):\s*(?:'[^']*'|\"[^\"]*\")", body)) for k, body in locale_blocks}
+form_translation_keys = {"formNameLabel", "formGithubLabel", "formConsent", "formSubmit", "formSetupNotice", "formSuccess", "formError", "privacyText"}
 locale_equal = set(locale) == {"kk", "ru", "en"} and len({frozenset(v) for v in locale.values()}) == 1
 check("language switching", "All locale dictionaries contain the same keys", locale_equal,
       "locale keys: " + ", ".join(f"{k}={len(v)}" for k, v in locale.items()))
+form_copy_translated = set(locale) == {"kk", "ru", "en"} and all(form_translation_keys.issubset(v) for v in locale.values())
+check("language switching", "Form labels, consent and statuses exist in every locale", form_copy_translated,
+      "form name/GitHub labels, consent, privacy and delivery states exist in kk/ru/en")
 check("accessibility", "Every document image has an alt attribute", not parser.images_missing_alt,
       "no img elements are used; CSS shapes are decorative")
 check("performance", "No remote scripts, styles, fonts, or images", not re.search(r"https?://.*\.(?:js|css|woff2?|png|jpe?g)", html + css, re.I),

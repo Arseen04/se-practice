@@ -14,8 +14,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'PERSONAL · WEB', projectTitle: 'A multilingual portfolio',
     projectText: 'This portfolio is a small learning project: one responsive layout, three languages, and a little room to grow.',
     workNote: 'More notes can find their way here as I make them.', contactLabel: 'SAY HELLO', contactKicker: 'OPEN TO A GOOD CONVERSATION',
-    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'For an easy direct contact, use my public GitHub profile.',
-    contactCta: 'Find me on GitHub', privacyText: 'This site stores only your language preference in your browser; it collects no personal information and uses no tracking cookies.',
+    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'Leave your name and GitHub profile if you’d like me to get in touch.',
+    contactCta: 'Or find me on GitHub', formNameLabel: 'Name', formNamePlaceholder: 'Your name', formGithubLabel: 'GitHub profile URL', formGithubHelp: 'Enter a GitHub profile URL', formConsent: 'I agree that my name and GitHub profile will be sent to A.S. by email so A.S. can contact me.', formSubmit: 'Send details', formFrameTitle: 'Form submission result', formSetupNotice: 'Form setup is not finished yet. Please use the GitHub profile link below.', formReady: 'Your details will be emailed to A.S.', formSending: 'Sending…', formSuccess: 'Thank you. Your details were sent.', formError: 'Could not confirm delivery. Please try again later or use GitHub.', privacyText: 'Submitting sends your name and GitHub profile to A.S. by email through Google Apps Script for follow-up. Do not submit sensitive information. This site uses no tracking cookies.',
     footerCopy: 'Made with care, and still learning.', backTop: 'BACK TO TOP ↑', validationRequired: 'This language is unavailable. English is selected.'
   },
   ru: {
@@ -32,8 +32,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'ЛИЧНОЕ · ВЕБ', projectTitle: 'Многоязычное портфолио',
     projectText: 'Это небольшая учебная работа: адаптивная вёрстка, три языка и место для будущих проектов.',
     workNote: 'Здесь появятся новые заметки, когда я буду их создавать.', contactLabel: 'БУДУ РАД ОБЩЕНИЮ', contactKicker: 'ОТКРЫТ К ИНТЕРЕСНОМУ РАЗГОВОРУ',
-    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Со мной можно связаться через мой открытый профиль GitHub.',
-    contactCta: 'Найти меня на GitHub', privacyText: 'Сайт хранит в браузере только выбранный язык; он не собирает личные данные и не использует отслеживающие cookie.',
+    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Оставь имя и ссылку на GitHub, если хочешь, чтобы я связался с тобой.',
+    contactCta: 'Или найди меня на GitHub', formNameLabel: 'Имя', formNamePlaceholder: 'Как к тебе обращаться', formGithubLabel: 'Ссылка на профиль GitHub', formGithubHelp: 'Укажи ссылку на профиль GitHub', formConsent: 'Даю согласие отправить моё имя и профиль GitHub на электронную почту A.S., чтобы он мог связаться со мной.', formSubmit: 'Отправить', formFrameTitle: 'Результат отправки формы', formSetupNotice: 'Настройка формы ещё не завершена. Пока можно написать через GitHub ниже.', formReady: 'Данные будут отправлены A.S. по электронной почте.', formSending: 'Отправка…', formSuccess: 'Спасибо. Данные отправлены.', formError: 'Не удалось подтвердить отправку. Попробуй позже или напиши через GitHub.', privacyText: 'При отправке имя и профиль GitHub направляются A.S. по электронной почте через Google Apps Script для связи. Не отправляй чувствительные данные. Сайт не использует отслеживающие cookie.',
     footerCopy: 'Сделано внимательно. Учёба продолжается.', backTop: 'НАВЕРХ ↑', validationRequired: 'Этот язык недоступен. Выбран английский.'
   },
   kk: {
@@ -50,8 +50,8 @@ window.PORTFOLIO_COPY = {
     projectType: 'ЖЕКЕ · ВЕБ', projectTitle: 'Үш тілдегі портфолио',
     projectText: 'Бұл — шағын оқу жобасы: экранға бейімделетін дизайн, үш тіл және жаңа жұмыстарға арналған орын.',
     workNote: 'Жаңа жазбалар дайын болған сайын осында қосамын.', contactLabel: 'СӘЛЕМ АЙТЫҢЫЗ', contactKicker: 'ЖАҚСЫ ӘҢГІМЕГЕ ӘРҚАШАН ДАЙЫНМЫН',
-    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Маған GitHub-тағы ашық профилім арқылы жазуға болады.',
-    contactCta: 'GitHub-та табу', privacyText: 'Сайт браузерде тек таңдалған тілді сақтайды; жеке деректерді жинамайды және бақылау cookie файлдарын қолданбайды.',
+    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Хабарласқанымды қаласаңыз, атыңыз бен GitHub профиліңіздің сілтемесін қалдырыңыз.',
+    contactCta: 'Немесе GitHub-тан табыңыз', formNameLabel: 'Аты', formNamePlaceholder: 'Атыңыз', formGithubLabel: 'GitHub профилінің сілтемесі', formGithubHelp: 'GitHub профилінің сілтемесін енгізіңіз', formConsent: 'A.S. маған хабарласуы үшін атым мен GitHub профилімді оның электрондық поштасына жіберуге келісемін.', formSubmit: 'Жіберу', formFrameTitle: 'Форманы жіберу нәтижесі', formSetupNotice: 'Форма әлі бапталмаған. Әзірше төмендегі GitHub арқылы хабарласыңыз.', formReady: 'Деректеріңіз A.S.-ке электрондық поштамен жіберіледі.', formSending: 'Жіберілуде…', formSuccess: 'Рақмет. Деректер жіберілді.', formError: 'Жіберілгені расталмады. Кейінірек қайталап көріңіз немесе GitHub арқылы жазыңыз.', privacyText: 'Форманы жібергенде аты-жөніңіз бен GitHub профиліңіз Google Apps Script арқылы A.S.-ке электрондық поштамен жіберіледі. Құпия деректерді жібермеңіз. Сайт бақылау cookie файлдарын қолданбайды.',
     footerCopy: 'Ықыласпен жасалды. Үйрену жалғасуда.', backTop: 'ЖОҒАРЫҒА ↑', validationRequired: 'Бұл тіл қолжетімсіз. Ағылшын тілі таңдалды.'
   }
 };

@@ -1,0 +1,62 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name:                         # owner must enter official name
+  student_id:                   # owner only; never publish to site
+  group:                        # owner must enter course group
+  github: Arseen04
+
+assistant:
+  tool: "Codex desktop"
+  model: "GPT-6"
+
+site:                           # exactly as in report.md section 9.1
+  url:                          # not launched; owner must supply public HTTPS URL
+  final_commit:                 # pending launch
+  release_tag: "not created"
+  launch_date:                  # not launched
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:                         # current local site suite
+  functional_requirements: 9
+  nonfunctional_requirements: 6
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 20
+  tests_passed: 19
+  exchanges: 1
+
+checker:                        # latest course checker run; update after edits
+  pass: 18
+  fail: 8
+  error: 0
+  commit: "76cea9c"
+  known_fails: [E1, E2, A1, L1, L4, L11, L14, L15]
+
+review_findings:
+  - "site/index.html: decorative label lacked translation; localized in content.js - accepted"
+  - "site/app.js: malformed fragment could throw; getElementById and decode fallback added - accepted"
+  - "site/styles.css: translated hero heading overflow at 320px; type sizes corrected and browser checked - corrected"
+
+honesty:
+  free_plans_only: no
+  content_truthful: no
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: no
+  ai_usage_disclosed: yes

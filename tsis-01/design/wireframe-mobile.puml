@@ -1,0 +1,29 @@
+@startuml
+salt
+{
+  {+
+    <LOGO / INITIALS> | <Menu>
+    <KK> <RU> <EN>
+  }
+  {+
+    <INTRODUCTION>
+    <Short statement>
+    <Explore work>
+    <Abstract color block>
+  }
+  {+
+    <About: short profile>
+    <Three principles / interests>
+  }
+  {+
+    <Selected learning work: one project card>
+  }
+  {+
+    <Contact link>
+    <Privacy note>
+  }
+  {+
+    <Footer>
+  }
+}
+@enduml

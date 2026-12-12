@@ -1,0 +1,25 @@
+@startuml
+salt
+{
+  {+
+    <LOGO / INITIALS> | <About> <Work> <Contact> | <KK> <RU> <EN>
+  }
+  {+
+    <INTRODUCTION> | <ABSTRACT COLOR BLOCK>
+    <Short statement> | <Decorative geometry, CSS only>
+    <Explore work> <Contact>
+  }
+  {+
+    <About: short profile> | <Three principles / interests>
+  }
+  {+
+    <Selected learning work: one project card, honest scope>
+  }
+  {+
+    <Contact link> | <Privacy note>
+  }
+  {+
+    <Footer: language and copyright>
+  }
+}
+@enduml

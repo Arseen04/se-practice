@@ -1,0 +1,57 @@
+/* All visitor-facing copy and page metadata live here, apart from layout. */
+window.PORTFOLIO_COPY = {
+  en: {
+    title: 'A.S. — learning in public', description: 'A personal learning portfolio and project notebook.',
+    skip: 'Skip to content', navLabel: 'Primary navigation', chooseLanguage: 'Choose language', wordmark: 'FIELD NOTES<br>ON LEARNING', menu: 'Menu', menuLabel: 'Toggle navigation',
+    navAbout: 'About', navWork: 'Work', navContact: 'Contact', heroKicker: "A STUDENT'S OPEN NOTEBOOK",
+    heroTitle: 'Curiosity,<br>made <em>visible.</em>', heroIntro: 'A small corner of the internet for the things I’m learning, making, and still figuring out.',
+    heroCta: 'See what I’m making', heroIndex: 'PERSONAL SITE · 2026', artNoteTop: 'IDEAS IN PROGRESS', artNoteBottom: 'LEARN · MAKE · REPEAT',
+    scrollNote: 'SCROLL TO EXPLORE', artFootNote: 'NOTES FROM HERE', aboutLabel: 'A LITTLE ABOUT ME',
+    aboutTitle: 'Learning is more interesting when you can <em>share the process.</em>',
+    aboutText: 'I’m a KBTU student building a home for learning notes and small experiments. This page is a work in progress, just like the skills behind it.',
+    principleOne: 'Stay curious', principleTwo: 'Make things useful', principleThree: 'Keep learning out loud',
+    workLabel: 'SELECTED WORK', workTitle: 'A first thing<br>I’m <em>building.</em>', workAside: 'A small project, built to learn by doing.',
+    projectType: 'PERSONAL · WEB', projectTitle: 'A multilingual portfolio',
+    projectText: 'This portfolio is a small learning project: one responsive layout, three languages, and a little room to grow.',
+    workNote: 'More notes can find their way here as I make them.', contactLabel: 'SAY HELLO', contactKicker: 'OPEN TO A GOOD CONVERSATION',
+    contactTitle: 'Have an idea<br>to <em>exchange?</em>', contactText: 'Leave your name and GitHub profile if you’d like me to get in touch.',
+    contactCta: 'Or find me on GitHub', formNameLabel: 'Name', formNamePlaceholder: 'Your name', formGithubLabel: 'GitHub profile URL', formGithubHelp: 'Enter a GitHub profile URL', formConsent: 'I agree that my name and GitHub profile will be sent to A.S. by email so A.S. can contact me.', formSubmit: 'Send details', formFrameTitle: 'Form submission result', formSetupNotice: 'Form setup is not finished yet. Please use the GitHub profile link below.', formReady: 'Your details will be emailed to A.S.', formSending: 'Sending…', formSuccess: 'Thank you. Your details were sent.', formError: 'Could not confirm delivery. Please try again later or use GitHub.', privacyText: 'Submitting sends your name and GitHub profile to A.S. by email through Google Apps Script for follow-up. Do not submit sensitive information. This site uses no tracking cookies.',
+    footerCopy: 'Made with care, and still learning.', backTop: 'BACK TO TOP ↑', validationRequired: 'This language is unavailable. English is selected.'
+  },
+  ru: {
+    title: 'A.S. — учусь и делюсь процессом', description: 'Личное портфолио и заметки о проектах и учёбе.',
+    skip: 'Перейти к содержимому', navLabel: 'Основная навигация', chooseLanguage: 'Выбрать язык', wordmark: 'ЗАМЕТКИ<br>ОБ УЧЁБЕ', menu: 'Меню', menuLabel: 'Открыть или закрыть навигацию',
+    navAbout: 'Обо мне', navWork: 'Работы', navContact: 'Контакт', heroKicker: 'ОТКРЫТЫЕ ЗАМЕТКИ СТУДЕНТА',
+    heroTitle: 'Любопытство,<br>на <em>виду.</em>', heroIntro: 'Небольшое место в интернете для того, чему я учусь, что создаю и в чём ещё разбираюсь.',
+    heroCta: 'Посмотреть работы', heroIndex: 'ЛИЧНЫЙ САЙТ · 2026', artNoteTop: 'ИДЕИ В РАБОТЕ', artNoteBottom: 'УЧИСЬ · СОЗДАВАЙ · ПОВТОРЯЙ',
+    scrollNote: 'ПРОКРУТИТЕ ВНИЗ', artFootNote: 'ЗАМЕТКИ О МОЁМ ОБУЧЕНИИ', aboutLabel: 'НЕМНОГО ОБО МНЕ',
+    aboutTitle: 'Учиться интереснее, когда можно <em>делиться процессом.</em>',
+    aboutText: 'Я учусь в KBTU и создаю эту страницу для учебных заметок и небольших экспериментов. Она развивается — как и навыки, которые за ней стоят.',
+    principleOne: 'Сохранять интерес', principleTwo: 'Создавать полезное', principleThree: 'Делиться тем, чему учусь',
+    workLabel: 'НЕКОТОРЫЕ РАБОТЫ', workTitle: 'Первый проект,<br>который я <em>создаю.</em>', workAside: 'Небольшой проект, чтобы учиться на практике.',
+    projectType: 'ЛИЧНОЕ · ВЕБ', projectTitle: 'Многоязычное портфолио',
+    projectText: 'Это небольшая учебная работа: адаптивная вёрстка, три языка и место для будущих проектов.',
+    workNote: 'Здесь появятся новые заметки, когда я буду их создавать.', contactLabel: 'БУДУ РАД ОБЩЕНИЮ', contactKicker: 'ОТКРЫТ К ИНТЕРЕСНОМУ РАЗГОВОРУ',
+    contactTitle: 'Есть идея,<br>которой хочется <em>обменяться?</em>', contactText: 'Оставь имя и ссылку на GitHub, если хочешь, чтобы я связался с тобой.',
+    contactCta: 'Или найди меня на GitHub', formNameLabel: 'Имя', formNamePlaceholder: 'Как к тебе обращаться', formGithubLabel: 'Ссылка на профиль GitHub', formGithubHelp: 'Укажи ссылку на профиль GitHub', formConsent: 'Даю согласие отправить моё имя и профиль GitHub на электронную почту A.S., чтобы он мог связаться со мной.', formSubmit: 'Отправить', formFrameTitle: 'Результат отправки формы', formSetupNotice: 'Настройка формы ещё не завершена. Пока можно написать через GitHub ниже.', formReady: 'Данные будут отправлены A.S. по электронной почте.', formSending: 'Отправка…', formSuccess: 'Спасибо. Данные отправлены.', formError: 'Не удалось подтвердить отправку. Попробуй позже или напиши через GitHub.', privacyText: 'При отправке имя и профиль GitHub направляются A.S. по электронной почте через Google Apps Script для связи. Не отправляй чувствительные данные. Сайт не использует отслеживающие cookie.',
+    footerCopy: 'Сделано внимательно. Учёба продолжается.', backTop: 'НАВЕРХ ↑', validationRequired: 'Этот язык недоступен. Выбран английский.'
+  },
+  kk: {
+    title: 'A.S. — үйреніп, бөлісіп жүрмін', description: 'Оқу мен жобалар туралы жеке портфолио және жазбалар.',
+    skip: 'Негізгі мазмұнға өту', navLabel: 'Негізгі навигация', chooseLanguage: 'Тілді таңдау', wordmark: 'ОҚУ ТУРАЛЫ<br>ЖАЗБАЛАР', menu: 'Мәзір', menuLabel: 'Навигацияны ашу немесе жабу',
+    navAbout: 'Өзім туралы', navWork: 'Жұмыстар', navContact: 'Байланыс', heroKicker: 'СТУДЕНТТІҢ АШЫҚ ЖАЗБАЛАРЫ',
+    heroTitle: 'Қызығушылықты<br><em>көрсетейік.</em>', heroIntro: 'Үйреніп жүргенім, жасап көргенім және әлі де зерттеп жүргенім туралы шағын интернет-бұрыш.',
+    heroCta: 'Жұмыстарды көру', heroIndex: 'ЖЕКЕ САЙТ · 2026', artNoteTop: 'ИДЕЯЛАРДЫҢ ЖҰМЫС ҮСТІНДЕГІ КЕЗІ', artNoteBottom: 'ҮЙРЕН · ЖАСА · ҚАЙТАЛА',
+    scrollNote: 'ТӨМЕН ЖЫЛЖЫТЫҢЫЗ', artFootNote: 'ОСЫНДАҒЫ ЖАЗБАЛАР', aboutLabel: 'ӨЗІМ ТУРАЛЫ ҚЫСҚАША',
+    aboutTitle: 'Үйрену барысын <em>бөліскенде</em> қызығырақ болады.',
+    aboutText: 'Мен KBTU студентімін. Бұл бетті оқу жазбалары мен шағын тәжірибелерге арнап жасап жүрмін. Оның өзі де, осы жобаны жасауға қажет дағдылар да әлі дамып келеді.',
+    principleOne: 'Қызығушылықты сақтау', principleTwo: 'Пайдалы дүние жасау', principleThree: 'Үйренгеніңмен бөлісу',
+    workLabel: 'ТАҢДАЛҒАН ЖҰМЫС', workTitle: 'Алғашқы жобамды<br><em>жасап жүрмін.</em>', workAside: 'Іс жүзінде үйренуге арналған шағын жоба.',
+    projectType: 'ЖЕКЕ · ВЕБ', projectTitle: 'Үш тілдегі портфолио',
+    projectText: 'Бұл — шағын оқу жобасы: экранға бейімделетін дизайн, үш тіл және жаңа жұмыстарға арналған орын.',
+    workNote: 'Жаңа жазбалар дайын болған сайын осында қосамын.', contactLabel: 'СӘЛЕМ АЙТЫҢЫЗ', contactKicker: 'ЖАҚСЫ ӘҢГІМЕГЕ ӘРҚАШАН ДАЙЫНМЫН',
+    contactTitle: 'Ой бөлісетін<br><em>идеяңыз бар ма?</em>', contactText: 'Хабарласқанымды қаласаңыз, атыңыз бен GitHub профиліңіздің сілтемесін қалдырыңыз.',
+    contactCta: 'Немесе GitHub-тан табыңыз', formNameLabel: 'Аты', formNamePlaceholder: 'Атыңыз', formGithubLabel: 'GitHub профилінің сілтемесі', formGithubHelp: 'GitHub профилінің сілтемесін енгізіңіз', formConsent: 'A.S. маған хабарласуы үшін атым мен GitHub профилімді оның электрондық поштасына жіберуге келісемін.', formSubmit: 'Жіберу', formFrameTitle: 'Форманы жіберу нәтижесі', formSetupNotice: 'Форма әлі бапталмаған. Әзірше төмендегі GitHub арқылы хабарласыңыз.', formReady: 'Деректеріңіз A.S.-ке электрондық поштамен жіберіледі.', formSending: 'Жіберілуде…', formSuccess: 'Рақмет. Деректер жіберілді.', formError: 'Жіберілгені расталмады. Кейінірек қайталап көріңіз немесе GitHub арқылы жазыңыз.', privacyText: 'Форманы жібергенде аты-жөніңіз бен GitHub профиліңіз Google Apps Script арқылы A.S.-ке электрондық поштамен жіберіледі. Құпия деректерді жібермеңіз. Сайт бақылау cookie файлдарын қолданбайды.',
+    footerCopy: 'Ықыласпен жасалды. Үйрену жалғасуда.', backTop: 'ЖОҒАРЫҒА ↑', validationRequired: 'Бұл тіл қолжетімсіз. Ағылшын тілі таңдалды.'
+  }
+};

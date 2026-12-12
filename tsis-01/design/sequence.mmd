@@ -1,0 +1,10 @@
+sequenceDiagram
+  actor Visitor
+  participant Page as Portfolio page
+  participant Content as Language dictionary
+  Visitor->>Page: Open page or select language
+  Page->>Content: Read selected language
+  Content-->>Page: Navigation, content, metadata
+  Page-->>Visitor: Render translated sections
+  Visitor->>Page: Select section link
+  Page-->>Visitor: Keep section in URL hash

@@ -1,0 +1,22 @@
+classDiagram
+  class PortfolioPage {
+    +sections
+    +currentLanguage
+    +render(language)
+    +switchLanguage(language)
+  }
+  class LanguageContent {
+    +kk
+    +ru
+    +en
+  }
+  class SectionNavigation {
+    +anchors
+    +activeHash
+  }
+  class PrivacyNote {
+    +text
+  }
+  PortfolioPage --> LanguageContent : reads
+  PortfolioPage --> SectionNavigation : updates
+  PortfolioPage --> PrivacyNote : displays

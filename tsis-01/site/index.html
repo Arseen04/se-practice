@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="A personal learning portfolio and project notebook.">
+  <title>A.S. — learning in public</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="A.S., home"><span class="wordmark-mark">A<span>.</span>S.</span><span class="wordmark-caption" data-i18n="wordmark">FIELD NOTES<br>ON LEARNING</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n-aria="menuLabel" data-i18n="menu">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria="navLabel">
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+      <button type="button" data-lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+      <button type="button" data-lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+      <button type="button" data-lang="en" aria-label="English" aria-pressed="true">ENG</button>
+    </div>
+    <p id="language-feedback" class="visually-hidden" role="status" aria-live="polite"></p>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroKicker">A STUDENT'S OPEN NOTEBOOK</span></p>
+        <h1 id="hero-title" data-i18n="heroTitle">Curiosity,<br>made <em>visible.</em></h1>
+        <p class="hero-intro" data-i18n="heroIntro">A small corner of the internet for the things I’m learning, making, and still figuring out.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work"><span data-i18n="heroCta">See what I’m making</span><span aria-hidden="true">↘</span></a>
+          <span class="hero-index" data-i18n="heroIndex">PERSONAL SITE · 2026</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-disc"><span>01</span></div>
+        <span class="art-note art-note-top" data-i18n="artNoteTop">IDEAS IN PROGRESS</span>
+        <span class="art-note art-note-bottom" data-i18n="artNoteBottom">LEARN · MAKE · REPEAT</span>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+      </div>
+      <div class="hero-foot"><span data-i18n="scrollNote">SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span><span class="hero-foot-rule"></span><span data-i18n="artFootNote">NOTES FROM HERE</span></div>
+    </section>
+
+    <section class="about section-shell section-block" id="about" aria-labelledby="about-title">
+      <div class="section-label"><span>01</span><span data-i18n="aboutLabel">A LITTLE ABOUT ME</span></div>
+      <div class="about-content">
+        <h2 id="about-title" data-i18n="aboutTitle">Learning is more interesting when you can <em>share the process.</em></h2>
+        <div class="about-details">
+          <p data-i18n="aboutText">I’m building this page as a home for my learning notes and small experiments. It is a work in progress, just like the skills behind it.</p>
+          <div class="principles">
+            <div><span class="principle-number">01</span><span data-i18n="principleOne">Stay curious</span></div>
+            <div><span class="principle-number">02</span><span data-i18n="principleTwo">Make things useful</span></div>
+            <div><span class="principle-number">03</span><span data-i18n="principleThree">Keep learning out loud</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section-shell section-block" id="work" aria-labelledby="work-title">
+      <div class="section-label"><span>02</span><span data-i18n="workLabel">SELECTED WORK</span></div>
+      <div class="work-heading"><h2 id="work-title" data-i18n="workTitle">A first thing<br>to <em>put out there.</em></h2><p data-i18n="workAside">A small project, built to learn by doing.</p></div>
+      <article class="project-card">
+        <div class="project-number">PROJECT<br><strong>001</strong></div>
+        <div class="project-body"><p class="project-type" data-i18n="projectType">PERSONAL · WEB</p><h3 data-i18n="projectTitle">A multilingual portfolio</h3><p data-i18n="projectText">This page is my first published learning project: one responsive layout, three languages, and a little room to grow.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+        <div class="project-stamp" aria-hidden="true">A<span>↗</span></div>
+      </article>
+      <p class="work-note"><span aria-hidden="true">✳</span><span data-i18n="workNote">More notes can find their way here as I make them.</span></p>
+    </section>
+
+    <section class="contact section-shell section-block" id="contact" aria-labelledby="contact-title">
+      <div class="section-label"><span>03</span><span data-i18n="contactLabel">SAY HELLO</span></div>
+      <div class="contact-panel">
+        <p class="eyebrow" data-i18n="contactKicker">OPEN TO A GOOD CONVERSATION</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Have an idea<br>to <em>exchange?</em></h2>
+        <p data-i18n="contactText">Leave your name and GitHub profile if you’d like me to get in touch.</p>
+        <form class="contact-form" id="contact-form" action="#" method="post" target="contact-result-frame">
+          <label for="visitor-name" data-i18n="formNameLabel">Name</label>
+          <input id="visitor-name" name="name" type="text" maxlength="80" autocomplete="name" required data-i18n-placeholder="formNamePlaceholder" placeholder="Your name">
+          <label for="visitor-github" data-i18n="formGithubLabel">GitHub profile URL</label>
+          <input id="visitor-github" name="github" type="url" maxlength="200" inputmode="url" placeholder="https://github.com/username" pattern="https://github\.com/[A-Za-z0-9][A-Za-z0-9-]{0,38}/?" required data-i18n-title="formGithubHelp" title="Enter a GitHub profile URL">
+          <div class="form-trap" aria-hidden="true"><label for="visitor-website">Website</label><input id="visitor-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent-label"><input name="consent" type="checkbox" value="yes" required><span data-i18n="formConsent">I agree that my name and GitHub profile will be sent to A.S. by email so A.S. can contact me.</span></label>
+          <button class="button button-light" type="submit" disabled><span data-i18n="formSubmit">Send details</span><span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="formSetupNotice">Form setup is not finished yet. Please use the GitHub profile link below.</p>
+        </form>
+        <iframe class="form-result-frame" name="contact-result-frame" data-i18n-title="formFrameTitle" title="Form submission result"></iframe>
+        <a class="contact-profile" href="https://github.com/Arseen04" target="_blank" rel="noopener noreferrer"><span data-i18n="contactCta">Or find me on GitHub</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="privacy-note"><span class="privacy-icon" aria-hidden="true">◌</span><span data-i18n="privacyText">Submitting sends your name and GitHub profile to A.S. by email through Google Apps Script for follow-up. Do not submit sensitive information. This site uses no tracking cookies.</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a href="#home" class="footer-mark" aria-label="A.S., home">A<span>.</span>S.</a><span data-i18n="footerCopy">Made with care, and still learning.</span><a href="#home" data-i18n="backTop">BACK TO TOP ↑</a><span class="footer-year">© 2026</span></footer>
+</body>
+</html>
